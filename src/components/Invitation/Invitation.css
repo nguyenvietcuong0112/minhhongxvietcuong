@@ -6408,3 +6408,148 @@ body,
   box-sizing: border-box;
 }
 
+/* =========================================================
+   QUIET-LUXURY MINIMALIST COVER STATIONERY (.minimal-luxury-cover)
+   ========================================================= */
+.preload-royal-card.minimal-luxury-cover {
+  width: min(390px, 90vw);
+  max-width: 410px;
+  background: #FAF7F2;
+  border: 1px solid rgba(197, 163, 106, 0.35);
+  border-radius: 2px;
+  padding: clamp(44px, 7vw, 60px) clamp(26px, 5vw, 42px);
+  box-shadow: 0 28px 68px -14px rgba(15, 8, 6, 0.65);
+  position: relative;
+}
+
+.preload-royal-card.minimal-luxury-cover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 34px 76px -14px rgba(15, 8, 6, 0.72);
+}
+
+.minimal-inset-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(150, 116, 95, 0.22);
+  pointer-events: none;
+}
+
+.minimal-cover-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.minimal-cover-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: #8A6A38;
+  margin-bottom: 26px;
+}
+
+.minimal-cover-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.minimal-person-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 5vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #2B1D19;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.minimal-cover-amp {
+  font-family: var(--font-serif-soft);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #C5A36A;
+  line-height: 1;
+}
+
+.minimal-cover-rule {
+  width: 36px;
+  height: 1px;
+  background: rgba(197, 163, 106, 0.75);
+  margin-bottom: 22px;
+}
+
+.minimal-cover-meta {
+  margin-bottom: 26px;
+}
+
+.minimal-cover-date {
+  font-family: var(--font-ui);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #35231F;
+  margin: 0 0 6px;
+}
+
+.minimal-cover-place {
+  font-family: var(--font-serif-soft);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #604238;
+  margin: 0;
+}
+
+.minimal-cover-guest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 30px;
+}
+
+.minimal-guest-label {
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #96745F;
+}
+
+.minimal-guest-name {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #2B1D19;
+}
+
+.minimal-cover-open-btn {
+  background: #2F201C;
+  color: #F5EFE6;
+  border: 1px solid rgba(197, 163, 106, 0.55);
+  border-radius: 2px;
+  padding: 13px 34px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.minimal-cover-open-btn:hover {
+  background: #422D27;
+  transform: translateY(-1px);
+}
+
+.minimal-cover-open-btn:active {
+  transform: scale(0.98);
+}
+
+
