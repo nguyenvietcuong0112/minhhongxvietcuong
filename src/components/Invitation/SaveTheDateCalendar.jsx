@@ -92,18 +92,8 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
                     }
                   >
                     <span className="day-num">{day}</span>
-                    {isDay26 && (
-                      <div className="day-event-badge badge-gai">
-                        <span className="badge-icon"><BrideBlossomIcon size={10} /></span>
-                        <span className="badge-txt">16:30</span>
-                      </div>
-                    )}
-                    {isDay27 && (
-                      <div className="day-event-badge badge-trai">
-                        <span className="badge-icon"><GroomBowtieIcon size={10} /></span>
-                        <span className="badge-txt">12:00</span>
-                      </div>
-                    )}
+                    {isDay26 && <span className="day-marker-dot marker-gai" aria-hidden="true" />}
+                    {isDay27 && <span className="day-marker-heart marker-trai" aria-hidden="true">♥</span>}
                   </div>
                 );
               })}
