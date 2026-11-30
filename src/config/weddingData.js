@@ -217,7 +217,7 @@ export const DEFAULT_INVITATION_DATA = {
     shortName: 'Việt Cường',
     birthYear: '2000',
     role: 'Trưởng Nam • Canh Thìn (2000)',
-    avatar: process.env.PUBLIC_URL + '/photos/HUY01215.jpg',
+    avatar: process.env.PUBLIC_URL + '/photos/HUY00652.jpg',
     father: 'Nguyễn Xuân Tường',
     mother: 'Nguyễn Thị Cương',
     address: 'Thôn Viên Nội, Phúc Thịnh, Hà Nội',
