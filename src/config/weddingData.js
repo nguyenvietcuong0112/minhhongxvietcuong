@@ -243,22 +243,24 @@ export const DEFAULT_INVITATION_DATA = {
     phone: '0977 698 975',
   },
   schedule: {
-    // Ngày 1: Lễ Ăn Hỏi (09:00) & Tiệc Cưới Nhà Gái (16:30 Thứ Bảy 26/12/2026)
+    // Ngày 1 & 2 tại Nhà Gái: Lễ Ăn Hỏi (09:00 T7 26/12), Tiệc Cưới (16:30 T7 26/12) & Lễ Vu Quy (12:00 CN 27/12)
     day1: {
       key: 'gai',
-      badge: 'LỄ ĂN HỎI & TIỆC CƯỚI',
-      title: 'Lễ Ăn Hỏi & Tiệc Cưới Nhà Gái',
-      solarDate: '26.12.2026',
-      lunarDate: '18.11 năm Bính Ngọ',
-      dayOfWeek: 'Thứ Bảy',
+      badge: 'LỄ ĂN HỎI, TIỆC CƯỚI & VU QUY',
+      title: 'Lễ Ăn Hỏi, Tiệc Cưới & Vu Quy Nhà Gái',
+      solarDate: '26 & 27.12.2026',
+      lunarDate: '18 & 19.11 năm Bính Ngọ',
+      dayOfWeek: 'T7 & CN',
       targetDate: '2026-12-26T16:30:00+07:00',
       venueName: 'Tư Gia Nhà Gái',
       venueAddress: '37 Cổng Si, Thôn Bầu, Xã Thiên Lộc, Hà Nội',
       mapEmbedQuery: '21.1258861,105.7768434',
       mapUrl: 'https://maps.app.goo.gl/H6qBMgzRq876AjXs9',
       events: [
-        { time: '09:00', title: 'Nhà Trai Xuất Phát & Lễ Ăn Hỏi', desc: 'Đoàn Nhà Trai khởi hành lúc 09:00 sáng mang tráp sính lễ sang Tư Gia Nhà Gái làm Lễ Ăn Hỏi' },
-        { time: '16:30', title: 'Đón Khách & Tiệc Cưới Nhà Gái', desc: 'Kính mời quan khách đến chung vui và dự Tiệc Cưới thân mật lúc 16:30 chiều Thứ Bảy (26.12) tại Tư Gia Nhà Gái' }
+        { time: '09:00 (T7)', title: 'Nhà Trai Xuất Phát & Lễ Ăn Hỏi (Thứ Bảy 26.12)', desc: 'Đoàn Nhà Trai khởi hành lúc 09:00 sáng mang tráp sính lễ sang Tư Gia Nhà Gái làm Lễ Ăn Hỏi & thắp hương Gia Tiên' },
+        { time: '16:30 (T7)', title: 'Đón Khách & Tiệc Cưới Nhà Gái (Thứ Bảy 26.12)', desc: 'Kính mời quan khách đến chung vui và dự Tiệc Cưới thân mật lúc 16:30 chiều Thứ Bảy (26.12) tại Tư Gia Nhà Gái' },
+        { time: '12:00 (CN)', title: 'Lễ Vu Quy & Đón Dâu (Chủ Nhật 27.12)', desc: 'Đoàn xe hoa Nhà Trai sang Tư Gia Nhà Gái lúc 12:00 trưa Chủ Nhật cử hành Lễ Vu Quy và rước cô dâu Lê Minh Hồng về dinh' },
+        { time: '13:15 (CN)', title: 'Đưa Dâu Về Nhà Trai & Thành Hôn', desc: 'Gia đình hai họ cùng đưa cô dâu sang Tư Gia Nhà Trai thực hiện nghi lễ Thành Hôn thiêng liêng trước bàn thờ Gia Tiên' }
       ]
     },
     // Tiệc Cưới Nhà Trai (16:30 Thứ Bảy 26/12) & Đại Lễ Thành Hôn Đón Dâu (Chủ Nhật 27/12)

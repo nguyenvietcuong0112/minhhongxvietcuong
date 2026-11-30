@@ -78,7 +78,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           <span className="tab-icon"><BrideBlossomIcon size={20} /></span>
           <div className="tab-text-wrap">
             <span className="tab-label">TIỆC NHÀ GÁI</span>
-            <span className="tab-date">Thứ Bảy 26.12 (16:30)</span>
+            <span className="tab-date">Tiệc T7 26.12 (16:30) • Vu Quy CN 27.12</span>
           </div>
           {currentKey === 'gai' && <span className="tab-active-dot" />}
         </button>
