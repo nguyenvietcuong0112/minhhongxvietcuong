@@ -1,4 +1,13 @@
 import React, { useState } from 'react';
+import {
+  EnvelopeIcon,
+  QuillIcon,
+  RingsCrestIcon,
+  GroomBowtieIcon,
+  BrideBlossomIcon,
+  DoubleHeartsIcon,
+  HeartIcon,
+} from './LuxuryIcons';
 
 /**
  * RsvpSection: Xác nhận tham dự đám cưới (RSVP)
@@ -59,7 +68,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
       {showConfetti && (
         <div className="confetti-burst-overlay">
           <div className="confetti-toast">
-            <span className="toast-icon">💌</span>
+            <span className="toast-icon"><EnvelopeIcon size={18} /></span>
             <span>Cảm ơn bạn! Gia đình đã ghi nhận xác nhận tham dự.</span>
           </div>
           {Array.from({ length: 30 }).map((_, i) => (
@@ -73,7 +82,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
         <h2 className="section-title">Sự Hiện Diện Của Bạn Là Niềm Hạnh Phúc</h2>
         <div className="section-ornament-line">
           <span className="line" />
-          <span className="knot">✍️</span>
+          <span className="knot"><QuillIcon size={18} /></span>
           <span className="line" />
         </div>
         <p className="section-desc">
@@ -85,7 +94,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
         <div className="rsvp-form-card">
           {isSubmitted ? (
             <div className="rsvp-success-box">
-              <span className="success-icon">🎉</span>
+              <span className="success-icon"><RingsCrestIcon size={40} /></span>
               <h3 className="success-title">Xác Nhận Thành Công!</h3>
               <p className="success-name">
                 Cảm ơn <strong>{name}</strong> đã gửi phản hồi cho Việt Cường & Minh Hồng.
@@ -104,7 +113,8 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                 className="rsvp-re-edit-btn"
                 onClick={() => setIsSubmitted(false)}
               >
-                ✏️ Chỉnh sửa lại thông tin
+                <QuillIcon size={14} />
+                <span>Chỉnh sửa lại thông tin</span>
               </button>
             </div>
           ) : (
@@ -147,7 +157,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                     className={`choice-btn ${attendance === 'trai' ? 'active' : ''}`}
                     onClick={() => setAttendance('trai')}
                   >
-                    <span className="choice-icon">👑</span>
+                    <span className="choice-icon"><GroomBowtieIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Tiệc Nhà Trai</span>
                       <span className="choice-sub">Thứ Bảy 26.12 • 16:30 (Tư gia Phúc Thịnh, Hà Nội)</span>
@@ -159,7 +169,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                     className={`choice-btn ${attendance === 'gai' ? 'active' : ''}`}
                     onClick={() => setAttendance('gai')}
                   >
-                    <span className="choice-icon">🌸</span>
+                    <span className="choice-icon"><BrideBlossomIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Tiệc Nhà Gái</span>
                       <span className="choice-sub">Thứ Bảy 26.12 • 16:30 (Tư gia Thiên Lộc, Hà Nội)</span>
@@ -171,7 +181,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                     className={`choice-btn ${attendance === 'both' ? 'active' : ''}`}
                     onClick={() => setAttendance('both')}
                   >
-                    <span className="choice-icon">💕</span>
+                    <span className="choice-icon"><DoubleHeartsIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Cả Hai Ngày</span>
                       <span className="choice-sub">Tiệc T7 (26.12 - 16:30) &amp; Lễ CN (27.12)</span>
@@ -183,7 +193,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                     className={`choice-btn decline ${attendance === 'decline' ? 'active' : ''}`}
                     onClick={() => setAttendance('decline')}
                   >
-                    <span className="choice-icon">💐</span>
+                    <span className="choice-icon"><HeartIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Không thể tham dự</span>
                       <span className="choice-sub">Gửi lời chúc phúc từ xa</span>
@@ -240,7 +250,8 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                 disabled={isSubmitting || !name.trim()}
                 className="rsvp-submit-btn"
               >
-                <span>{isSubmitting ? 'Đang gửi xác nhận...' : '💌 Gửi Xác Nhận Tham Dự'}</span>
+                <EnvelopeIcon size={16} />
+                <span>{isSubmitting ? 'Đang gửi xác nhận...' : 'Gửi Xác Nhận Tham Dự'}</span>
               </button>
             </form>
           )}

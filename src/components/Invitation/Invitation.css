@@ -5796,7 +5796,615 @@ body.is-invitation-mode textarea {
   white-space: nowrap;
 }
 
+/* =========================================================
+   BESPOKE MONOLINE SVG ICON ALIGNMENT & LUXURY CONTRAST
+   ========================================================= */
+.luxury-svg-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+  color: inherit;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
 
+.section-ornament-line .knot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A6A38;
+  line-height: 1;
+}
 
+.nk-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
+.nk-phone-link .luxury-svg-icon {
+  color: #8A6A38;
+}
+
+.day-event-badge .badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  line-height: 1;
+}
+
+.legend-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(197, 163, 106, 0.55);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #604238;
+  flex-shrink: 0;
+}
+
+.tab-icon,
+.venue-icon-wrapper,
+.venue-icon,
+.choice-icon,
+.author-avatar-icon,
+.toast-icon,
+.modal-gift-icon,
+.gift-btn-icon,
+.open-icon,
+.open-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.schedule-tab-btn .tab-icon,
+.venue-icon-wrapper .venue-icon,
+.choice-btn .choice-icon,
+.author-avatar-icon {
+  color: #604238;
+}
+
+.schedule-tab-btn.active .tab-icon {
+  color: #DFC088;
+}
+
+.schedule-day-badge,
+.gift-card-badge,
+.dress-code-title,
+.form-card-title,
+.feed-title,
+.side-chip-btn,
+.feed-refresh-btn,
+.rsvp-re-edit-btn,
+.wish-like-btn,
+.nav-chip,
+.modal-tab-title,
+.confetti-toast {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.venue-address {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.venue-address .luxury-svg-icon {
+  margin-top: 2px;
+  color: #8A6A38;
+}
+
+.schedule-action-btn,
+.copy-stk-btn,
+.wish-submit-btn,
+.rsvp-submit-btn,
+.modal-copy-btn,
+.modal-download-qr-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gift-card-badge .luxury-svg-icon,
+.modal-gift-icon .luxury-svg-icon,
+.dress-code-title .luxury-svg-icon,
+.success-icon .luxury-svg-icon {
+  color: #8A6A38;
+}
+
+.floating-gift-btn .gift-btn-icon {
+  color: #EDE3D5;
+}
+
+.vinyl-hy-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #35231F;
+}
+
+.vinyl-hy-center.is-muted {
+  opacity: 0.65;
+}
+
+.vinyl-hy-center.is-muted::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 1.5px;
+  background: #35231F;
+  transform: rotate(-45deg);
+  border-radius: 1px;
+}
+
+.wish-like-btn .like-heart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #604238;
+}
+
+.wish-like-btn.liked .like-heart .luxury-svg-icon path {
+  fill: #9E3B33;
+  stroke: #9E3B33;
+}
+
+.wedding-invitation-app.mobile-pro-theme .modal-copy-btn,
+.wedding-invitation-app.mobile-pro-theme .modal-download-qr-btn,
+.wedding-invitation-app.mobile-pro-theme .gift-modal-close-btn {
+  border-radius: 4px;
+}
+
+.feed-refresh-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   EDITORIAL MAGAZINE LAYOUT OVERHAUL
+   - Seamless top flush (zero top white gap/seam)
+   - Asymmetric Desktop Hero Spread + Immersive Mobile Cover
+   - Editorial Family Opener + Desktop Calendar Split
+   - Clean contained Calendar day badges (zero collision)
+   ========================================================= */
+html,
+body,
+.app-invitation-container,
+.wedding-invitation-app.mobile-pro-theme {
+  margin: 0;
+  padding: 0;
+  background-color: #EDE3D5;
+}
+
+.wedding-invitation-app.mobile-pro-theme .invitation-header-greeting.hero-magazine-header {
+  padding: 20px 16px 12px;
+  max-width: 1080px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.hero-masthead-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  padding-right: 64px;
+  border-bottom: 1px solid rgba(96, 66, 56, 0.16);
+}
+
+.masthead-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #8A6A38;
+  white-space: nowrap;
+}
+
+.masthead-divider {
+  width: 24px;
+  height: 1px;
+  background: #C5A36A;
+  flex-shrink: 0;
+}
+
+.masthead-ceremony {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #604238;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Mobile-first Hero Cover (<768px) */
+.hero-editorial-grid {
+  display: block;
+}
+
+.hero-editorial-copy {
+  display: none;
+}
+
+.hero-magazine-header .hero-editorial-photo-wrap {
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.hero-magazine-header .hero-photo-stage {
+  border-radius: 2px;
+  box-shadow: 0 22px 46px -14px rgba(53, 35, 31, 0.28);
+}
+
+.hero-magazine-header .hero-editorial-img {
+  aspect-ratio: 3 / 4.05;
+  object-position: center 18%;
+}
+
+.hero-magazine-header .hero-photo-note-overlay {
+  padding: 84px 20px 24px;
+  background: linear-gradient(180deg, transparent 0%, rgba(26, 15, 12, 0.54) 44%, rgba(26, 15, 12, 0.88) 100%);
+  text-align: center;
+}
+
+.hero-mobile-kicker {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: #DFC088;
+  margin-bottom: 6px;
+}
+
+.hero-mobile-names {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.15rem, 8.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FAF4EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero-mobile-names .mobile-amp {
+  color: #DFC088;
+  font-size: 0.9em;
+}
+
+.hero-guest-mobile-only {
+  margin-top: 16px;
+}
+
+/* Editorial Desktop Hero Asymmetric Spread (>= 768px) */
+@media (min-width: 768px) {
+  .wedding-invitation-app.mobile-pro-theme .invitation-header-greeting.hero-magazine-header {
+    padding: 36px 20px 32px;
+  }
+
+  .hero-masthead-bar {
+    margin-bottom: 34px;
+    padding-right: 76px;
+  }
+
+  .hero-editorial-grid {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: clamp(32px, 5vw, 68px);
+    align-items: center;
+  }
+
+  .hero-editorial-copy {
+    display: block;
+    text-align: left;
+  }
+
+  .hero-overline-label {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: #8A6A38;
+    margin: 0 0 14px;
+  }
+
+  .hero-couple-display {
+    font-family: var(--font-editorial);
+    font-size: clamp(3rem, 5vw, 4.35rem);
+    font-weight: 700;
+    line-height: 1.12;
+    color: #35231F;
+    margin: 0 0 24px;
+  }
+
+  .hero-name-primary {
+    display: block;
+  }
+
+  .hero-name-secondary {
+    display: block;
+    padding-left: clamp(22px, 3vw, 44px);
+  }
+
+  .hero-amp {
+    color: #C5A36A;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .hero-date-architectural {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 14px 0;
+    margin-bottom: 22px;
+    border-top: 1px solid rgba(96, 66, 56, 0.2);
+    border-bottom: 1px solid rgba(96, 66, 56, 0.2);
+  }
+
+  .hero-date-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .date-meta-label {
+    font-family: var(--font-ui);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #96745F;
+  }
+
+  .date-meta-main {
+    font-family: var(--font-heading);
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #35231F;
+  }
+
+  .date-meta-sub {
+    font-family: var(--font-serif-soft);
+    font-style: italic;
+    font-size: 0.94rem;
+    color: #604238;
+  }
+
+  .date-col-sep {
+    width: 1px;
+    height: 30px;
+    background: rgba(197, 163, 106, 0.55);
+  }
+
+  .hero-editorial-quote {
+    margin: 0 0 24px;
+    padding-left: 16px;
+    border-left: 2px solid #C5A36A;
+    font-family: var(--font-serif-soft);
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.68;
+    color: #604238;
+    max-width: 440px;
+  }
+
+  .hero-guest-dedication {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 340px;
+    padding: 10px 16px;
+    margin: 0 0 22px;
+    background: rgba(249, 245, 238, 0.85);
+    border: 1px solid rgba(197, 163, 106, 0.45);
+    border-left: 3px solid #35231F;
+    border-radius: 2px;
+  }
+
+  .guest-dedication-label {
+    font-family: var(--font-ui);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #8A6A38;
+  }
+
+  .guest-dedication-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #35231F;
+  }
+
+  .hero-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(53, 35, 31, 0.42);
+    padding: 6px 2px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #35231F;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .hero-scroll-cue:hover {
+    opacity: 0.75;
+    transform: translateY(1px);
+  }
+
+  .hero-magazine-header .hero-editorial-photo-wrap {
+    max-width: 460px;
+    width: 100%;
+    margin: 0 0 0 auto;
+  }
+
+  .hero-magazine-header .hero-editorial-img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero-magazine-header .hero-photo-note-overlay {
+    display: none;
+  }
+
+  .hero-guest-mobile-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-masthead-bar .masthead-kicker,
+  .hero-masthead-bar .masthead-divider {
+    display: none;
+  }
+
+  .masthead-ceremony {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: #8A6A38;
+    font-weight: 700;
+  }
+}
+
+/* Editorial Family Header inside CoupleIntroSection */
+.nk-family-eyebrow {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #8A6A38;
+  margin: 10px 0 4px;
+}
+
+.nk-family-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 3.8vw, 2.2rem);
+  font-weight: 500;
+  color: #35231F;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+/* Lighter Editorial Section Headers across the page */
+.wedding-invitation-app.mobile-pro-theme .section-badge {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  letter-spacing: 0.24em !important;
+  font-size: 0.7rem !important;
+  color: #8A6A38 !important;
+}
+
+.wedding-invitation-app.mobile-pro-theme .section-ornament-line {
+  max-width: 140px !important;
+  margin: 6px auto 12px !important;
+  opacity: 0.78;
+}
+
+/* Calendar Editorial Desktop Split & Contained Day 26/27 Badges */
+.calendar-legend-desktop {
+  display: none;
+}
+
+.calendar-legend-mobile {
+  display: flex;
+}
+
+@media (min-width: 900px) {
+  .calendar-editorial-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
+    align-items: start;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .calendar-side-header {
+    text-align: left !important;
+    padding: 0 !important;
+    margin-bottom: 24px !important;
+  }
+
+  .calendar-side-header .section-desc {
+    margin: 0 !important;
+  }
+
+  .calendar-legend-desktop {
+    display: flex;
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(96, 66, 56, 0.16);
+  }
+
+  .calendar-legend-mobile {
+    display: none;
+  }
+
+  .save-the-date-section .calendar-card-wrapper {
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+.wedding-invitation-app.mobile-pro-theme .calendar-weekdays-row,
+.wedding-invitation-app.mobile-pro-theme .calendar-days-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26,
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-27 {
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px 2px 4px !important;
+  min-height: 48px;
+  height: auto;
+  overflow: hidden;
+  transform: none !important;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26 .day-event-badge,
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-27 .day-event-badge,
+.wedding-invitation-app.mobile-pro-theme .badge-gai,
+.wedding-invitation-app.mobile-pro-theme .badge-trai {
+  position: static !important;
+  transform: none !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 100%;
+  justify-content: center;
+  padding: 2px 2px !important;
+  font-size: 0.52rem !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  margin-top: 2px;
+  box-sizing: border-box;
+}
 

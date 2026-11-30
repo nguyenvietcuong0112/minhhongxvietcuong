@@ -44,7 +44,7 @@ const CountdownBannerSection = ({ targetDate = '2026-12-26T08:30:00+07:00' }) =>
       {/* Background Image with Dark Tint */}
       <div className="countdown-banner-bg">
         <img
-          src={process.env.PUBLIC_URL + '/photos/concep4.jpg'}
+          src={process.env.PUBLIC_URL + '/photos/HUY01438.jpg'}
           alt="Đếm ngược ngày cưới"
           className="countdown-bg-img"
           onError={(e) => {

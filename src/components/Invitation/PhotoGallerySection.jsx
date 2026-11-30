@@ -68,7 +68,7 @@ const PhotoGallerySection = ({ gallery }) => {
               loading="lazy"
               onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01657.jpg';
+                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01786.jpg';
               }}
             />
             <div className="nk-tile-hover">
@@ -159,7 +159,7 @@ const PhotoGallerySection = ({ gallery }) => {
                     alt=""
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01657.jpg';
+                      e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01786.jpg';
                     }}
                   />
                 </button>

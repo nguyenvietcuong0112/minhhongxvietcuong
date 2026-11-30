@@ -1,4 +1,5 @@
 import React from 'react';
+import { PhoneIcon } from './LuxuryIcons';
 
 /**
  * CoupleIntroSection: Inspired by "Nét Ký Yêu Thương" editorial template:
@@ -10,7 +11,7 @@ import React from 'react';
 const CoupleIntroSection = ({ groom, bride }) => {
   return (
     <section className="invitation-section couple-intro-section nk-couple-section" id="about" data-aos="fade-up">
-      {/* Minimalist Bow + Handwritten Couple Signature Opener */}
+      {/* Minimalist Bow + Editorial Family Announcement Header */}
       <div className="nk-signature-header">
         <div className="nk-bow-wrap" data-aos="zoom-in" aria-hidden="true">
           <svg width="42" height="24" viewBox="0 0 42 24" fill="none">
@@ -26,18 +27,10 @@ const CoupleIntroSection = ({ groom, bride }) => {
           </svg>
         </div>
 
-        <div className="nk-signature-names">
-          <span className="nk-sig-word" data-aos="fade-down">
-            {groom.shortName || 'Việt Cường'}
-          </span>
-          <span className="nk-sig-amp" data-aos="zoom-in" data-aos-delay="100">&amp;</span>
-          <span className="nk-sig-word" data-aos="fade-up" data-aos-delay="150">
-            {bride.shortName || 'Minh Hồng'}
-          </span>
-        </div>
-
-        <p className="nk-journey-sub" data-aos="fade-up" data-aos-delay="200">
-          Một hành trình mới lại bắt đầu
+        <span className="nk-family-eyebrow">GIA ĐÌNH HAI BÊN</span>
+        <h2 className="nk-family-heading">Trân Trọng Báo Tin Hôn Lễ</h2>
+        <p className="nk-journey-sub">
+          Một hành trình mới lại bắt đầu dưới sự chúc phúc của hai bên gia đình
         </p>
       </div>
 
@@ -47,12 +40,12 @@ const CoupleIntroSection = ({ groom, bride }) => {
         <div className="nk-row nk-row-groom">
           <div className="nk-photo-frame" data-aos="fade-right">
             <img
-              src={groom.avatar || process.env.PUBLIC_URL + '/photos/HUY02043.jpg'}
+              src={groom.avatar || process.env.PUBLIC_URL + '/photos/HUY01903.jpg'}
               alt={groom.fullName || 'Nguyễn Việt Cường'}
               className="nk-portrait-img"
               onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY02043.jpg';
+                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01903.jpg';
               }}
             />
           </div>
@@ -71,7 +64,8 @@ const CoupleIntroSection = ({ groom, bride }) => {
             </div>
             {groom.phone && (
               <a href={`tel:${groom.phone.replace(/\s+/g, '')}`} className="nk-phone-link">
-                <span>📞 {groom.phone}</span>
+                <PhoneIcon size={13} />
+                <span>{groom.phone}</span>
               </a>
             )}
           </div>
@@ -93,7 +87,8 @@ const CoupleIntroSection = ({ groom, bride }) => {
             </div>
             {bride.phone && (
               <a href={`tel:${bride.phone.replace(/\s+/g, '')}`} className="nk-phone-link">
-                <span>📞 {bride.phone}</span>
+                <PhoneIcon size={13} />
+                <span>{bride.phone}</span>
               </a>
             )}
           </div>

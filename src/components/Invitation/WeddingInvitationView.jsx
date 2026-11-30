@@ -5,7 +5,6 @@ import CoupleIntroSection from './CoupleIntroSection';
 import CountdownBannerSection from './CountdownBannerSection';
 import SaveTheDateCalendar from './SaveTheDateCalendar';
 import ScheduleSection from './ScheduleSection';
-import LoveStorySection from './LoveStorySection';
 import PhotoGallerySection from './PhotoGallerySection';
 import RsvpSection from './RsvpSection';
 import WishesGuestbookSection from './WishesGuestbookSection';
@@ -183,52 +182,80 @@ const WeddingInvitationView = ({
           isOpened ? 'is-revealed' : isRevealingCurtains ? 'is-revealing-under-curtains' : 'envelope-sealed-behind'
         }`}
       >
-        {/* Editorial Brown Luxury Hero Greeting & Feature Photography */}
-        <header className="invitation-header-greeting" data-aos="fade-down">
-          {/* Botanical Gold Laurel & Wedding Crest */}
-          <div className="hero-editorial-crest">
-            <span className="crest-hairline" />
-            <div className="crest-monogram-seal" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-                <circle cx="12.5" cy="17.5" r="7" stroke="#C5A36A" strokeWidth="1.7" />
-                <circle cx="19.5" cy="17.5" r="7" stroke="#C5A36A" strokeWidth="1.7" />
-                <path
-                  d="M16 9.6C16 9.6 18.8 7.1 20.5 8.5C21.8 9.6 20.8 11.7 16 14.3C11.2 11.7 10.2 9.6 11.5 8.5C13.2 7.1 16 9.6 16 9.6Z"
-                  fill="#C5A36A"
-                />
-              </svg>
+        {/* Editorial Magazine Hero Spread (Asymmetric Desktop Split + Immersive Mobile Cover) */}
+        <header className="invitation-header-greeting hero-magazine-header" data-aos="fade-in">
+          {/* Subtle Top Editorial Masthead (no circle seal, no pill border) */}
+          <div className="hero-masthead-bar">
+            <span className="masthead-kicker">THE WEDDING OF</span>
+            <span className="masthead-divider" aria-hidden="true" />
+            <span className="masthead-ceremony">LỄ THÀNH HÔN &amp; LỄ VU QUY</span>
+          </div>
+
+          <div className="hero-editorial-grid">
+            {/* Editorial Typography Column (Desktop Left / Mobile Caption Integrated) */}
+            <div className="hero-editorial-copy">
+              <p className="hero-overline-label">SAVE THE DATE • HÀ NỘI</p>
+
+              <h1 className="hero-couple-display">
+                <span className="hero-name-primary">{invitationData.groom?.shortName || 'Việt Cường'}</span>
+                <span className="hero-name-secondary">
+                  <span className="hero-amp">&amp;</span>{' '}
+                  <span>{invitationData.bride?.shortName || 'Minh Hồng'}</span>
+                </span>
+              </h1>
+
+              <div className="hero-date-architectural">
+                <div className="hero-date-col">
+                  <span className="date-meta-label">NGÀY CƯỚI</span>
+                  <strong className="date-meta-main">26 — 27 . 12 . 2026</strong>
+                </div>
+                <span className="date-col-sep" aria-hidden="true" />
+                <div className="hero-date-col">
+                  <span className="date-meta-label">ÂM LỊCH</span>
+                  <span className="date-meta-sub">18 — 19.11 năm Bính Ngọ</span>
+                </div>
+              </div>
+
+              <blockquote className="hero-editorial-quote">
+                “Chúng ta đã cùng nhau đi qua nhiều thăng trầm để nhận ra rằng được ở bên nhau là điều quý giá nhất.”
+              </blockquote>
+
+              {guestName && (
+                <div className="hero-guest-dedication" data-aos="fade-up" data-aos-delay="120">
+                  <span className="guest-dedication-label">TRÂN TRỌNG KÍNH MỜI</span>
+                  <strong className="guest-dedication-name">{guestName}</strong>
+                </div>
+              )}
+
+              <button
+                type="button"
+                className="hero-scroll-cue"
+                onClick={() => scrollToSection('about')}
+              >
+                <span>Khám phá thiệp mời</span>
+                <span className="cue-arrow" aria-hidden="true">↓</span>
+              </button>
             </div>
-            <span className="crest-hairline" />
-          </div>
 
-          <div className="header-greeting-badge">TRÂN TRỌNG KÍNH MỜI</div>
-          <p className="header-wedding-title">LỄ THÀNH HÔN &amp; LỄ VU QUY</p>
-
-          <div className="header-couple-script">
-            <span className="script-name">{invitationData.groom?.shortName || 'Việt Cường'}</span>
-            <span className="script-amp">&amp;</span>
-            <span className="script-name">{invitationData.bride?.shortName || 'Minh Hồng'}</span>
-          </div>
-
-          <div className="header-dates-ribbon">
-            <span>26 • 27 THÁNG 12, 2026</span>
-          </div>
-
-          {/* Clean Borderless Warm Editorial Hero Photograph */}
-          <div className="hero-editorial-photo-wrap" data-aos="fade-up" data-aos-delay="100">
-            <div className="hero-editorial-arch">
+            {/* Luminous Portrait Photography Column */}
+            <div className="hero-editorial-photo-wrap" data-aos="fade-up" data-aos-delay="80">
               <div className="hero-photo-stage">
                 <img
-                  src={process.env.PUBLIC_URL + '/photos/HUY01657.jpg'}
+                  src={process.env.PUBLIC_URL + '/photos/HUY01351.jpg'}
                   alt="Nguyễn Việt Cường & Lê Minh Hồng"
                   className="hero-editorial-img"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01786.jpg';
+                    e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01438.jpg';
                   }}
                 />
                 <div className="hero-photo-note-overlay">
-                  <span className="hero-note-date">26 • 27.12.2026</span>
+                  <span className="hero-mobile-kicker">26 — 27 . 12 . 2026</span>
+                  <div className="hero-mobile-names">
+                    <span>{invitationData.groom?.shortName || 'Việt Cường'}</span>
+                    <span className="mobile-amp">&amp;</span>
+                    <span>{invitationData.bride?.shortName || 'Minh Hồng'}</span>
+                  </div>
                   <p className="hero-note-quote">
                     “Chúng ta đã cùng nhau đi qua nhiều thăng trầm để nhận ra rằng được ở bên nhau là điều quý giá nhất.”
                   </p>
@@ -237,10 +264,10 @@ const WeddingInvitationView = ({
             </div>
           </div>
 
-          {/* Personalized Guest Welcome Banner */}
+          {/* Mobile Guest Dedication (shown right beneath hero photo on small screens) */}
           {guestName && (
-            <div className="header-personalized-guest-box" data-aos="zoom-in" data-aos-delay="150">
-              <span className="guest-box-label">KÍNH MỜI QUÝ KHÁCH</span>
+            <div className="header-personalized-guest-box hero-guest-mobile-only" data-aos="fade-up" data-aos-delay="140">
+              <span className="guest-box-label">TRÂN TRỌNG KÍNH MỜI</span>
               <h2 className="guest-box-name">{guestName}</h2>
               <p className="guest-box-sub">Đến chung vui cùng gia đình chúng tôi trong ngày trọng đại</p>
             </div>
@@ -270,12 +297,7 @@ const WeddingInvitationView = ({
           onTabChange={setActiveTab}
         />
 
-        {/* Section 5: Love Story (Chuyện Tình Yêu) */}
-        <LoveStorySection
-          stories={invitationData.loveStory}
-        />
-
-        {/* Section 6: Photo Album "Khoảnh Khắc Đáng Nhớ" (15 Photos with Filters & Lightbox) (#album) */}
+        {/* Section 5: Photo Album "Khoảnh Khắc Đáng Nhớ" (20 Photos with Staggered Collage & Lightbox) (#gallery) */}
         <PhotoGallerySection
           gallery={invitationData.gallery}
         />

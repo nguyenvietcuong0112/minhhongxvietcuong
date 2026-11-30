@@ -1,4 +1,12 @@
 import React, { useState } from 'react';
+import {
+  GiftBoxIcon,
+  GroomBowtieIcon,
+  BrideBlossomIcon,
+  CopyIcon,
+  CheckIcon,
+  DressCodeIcon,
+} from './LuxuryIcons';
 
 /**
  * GiftBoxSection: Respectful wedding gift box & VietQR transfer
@@ -26,7 +34,7 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
         <h2 className="section-title">Gửi Mừng Hạnh Phúc</h2>
         <div className="section-ornament-line">
           <span className="line" />
-          <span className="knot">🎁</span>
+          <span className="knot"><GiftBoxIcon size={20} /></span>
           <span className="line" />
         </div>
         <p className="section-desc">
@@ -38,7 +46,10 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
       <div className="gift-cards-row">
         {/* Groom Card */}
         <div className="gift-account-card groom-card" data-aos="fade-up" data-aos-delay="100">
-          <div className="gift-card-badge">👑 CHÚ RỂ</div>
+          <div className="gift-card-badge">
+            <GroomBowtieIcon size={14} />
+            <span>CHÚ RỂ</span>
+          </div>
           <h3 className="gift-person-name">{groom.fullName}</h3>
 
           <div className="gift-qr-wrapper">
@@ -63,13 +74,26 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
             className={`copy-stk-btn ${copiedKey === 'groom' ? 'copied' : ''}`}
             onClick={() => handleCopy(groom.accountNumber, 'groom')}
           >
-            {copiedKey === 'groom' ? '✓ Đã sao chép STK!' : '📋 Sao Chép Số Tài Khoản'}
+            {copiedKey === 'groom' ? (
+              <>
+                <CheckIcon size={14} />
+                <span>Đã sao chép STK!</span>
+              </>
+            ) : (
+              <>
+                <CopyIcon size={14} />
+                <span>Sao Chép Số Tài Khoản</span>
+              </>
+            )}
           </button>
         </div>
 
         {/* Bride Card */}
         <div className="gift-account-card bride-card" data-aos="fade-up" data-aos-delay="200">
-          <div className="gift-card-badge">🌸 CÔ DÂU</div>
+          <div className="gift-card-badge">
+            <BrideBlossomIcon size={14} />
+            <span>CÔ DÂU</span>
+          </div>
           <h3 className="gift-person-name">{bride.fullName}</h3>
 
           <div className="gift-qr-wrapper">
@@ -94,7 +118,17 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
             className={`copy-stk-btn ${copiedKey === 'bride' ? 'copied' : ''}`}
             onClick={() => handleCopy(bride.accountNumber, 'bride')}
           >
-            {copiedKey === 'bride' ? '✓ Đã sao chép STK!' : '📋 Sao Chép Số Tài Khoản'}
+            {copiedKey === 'bride' ? (
+              <>
+                <CheckIcon size={14} />
+                <span>Đã sao chép STK!</span>
+              </>
+            ) : (
+              <>
+                <CopyIcon size={14} />
+                <span>Sao Chép Số Tài Khoản</span>
+              </>
+            )}
           </button>
         </div>
       </div>
@@ -102,7 +136,10 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
       {/* Dress Code Section */}
       {dressCode && dressCode.length > 0 && (
         <div className="dress-code-box" data-aos="fade-up" data-aos-delay="150">
-          <h4 className="dress-code-title">👗 GỢI Ý MÀU SẮC TRANG PHỤC (DRESS CODE)</h4>
+          <h4 className="dress-code-title">
+            <DressCodeIcon size={16} />
+            <span>GỢI Ý MÀU SẮC TRANG PHỤC (DRESS CODE)</span>
+          </h4>
           <p className="dress-code-subtitle">Để có những bức ảnh kỷ niệm tuyệt đẹp và đồng điệu cùng concept đám cưới:</p>
           <div className="dress-palette-row">
             {dressCode.map((item, idx) => (

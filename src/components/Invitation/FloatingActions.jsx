@@ -1,4 +1,13 @@
 import React, { useState } from 'react';
+import {
+  MusicNoteIcon,
+  GiftBoxIcon,
+  GroomBowtieIcon,
+  BrideBlossomIcon,
+  CopyIcon,
+  CheckIcon,
+  DownloadIcon,
+} from './LuxuryIcons';
 
 /**
  * FloatingActions:
@@ -47,7 +56,9 @@ const FloatingActions = ({
             <span className="vinyl-groove" />
             <span className="vinyl-groove-2" />
             <div className="vinyl-center-label royal-vinyl-center">
-              <span className="vinyl-hy-center">{audioPlaying ? '♫' : '🔇'}</span>
+              <span className={`vinyl-hy-center ${audioPlaying ? '' : 'is-muted'}`}>
+                <MusicNoteIcon size={13} />
+              </span>
             </div>
           </div>
           {audioPlaying && (
@@ -68,7 +79,7 @@ const FloatingActions = ({
           title="Hộp mừng cưới (Gửi quà & QR)"
           aria-label="Mở hộp mừng cưới"
         >
-          <span className="gift-btn-icon">🎁</span>
+          <span className="gift-btn-icon"><GiftBoxIcon size={21} /></span>
           <span className="gift-btn-tooltip">Mừng Cưới</span>
         </button>
       </div>
@@ -95,7 +106,7 @@ const FloatingActions = ({
 
             {/* Modal Header */}
             <div className="gift-modal-header">
-              <span className="modal-gift-icon">🎁</span>
+              <span className="modal-gift-icon"><GiftBoxIcon size={30} /></span>
               <h3 className="gift-modal-title">Hộp Mừng Cưới</h3>
               <p className="gift-modal-desc">
                 Cảm ơn tình cảm và lời chúc phúc của quý khách dành cho hai vợ chồng!
@@ -109,7 +120,10 @@ const FloatingActions = ({
                 className={`modal-tab-btn ${activeGiftTab === 'groom' ? 'active' : ''}`}
                 onClick={() => setActiveGiftTab('groom')}
               >
-                <span>👑 Chú Rể</span>
+                <span className="modal-tab-title">
+                  <GroomBowtieIcon size={14} />
+                  <span>Chú Rể</span>
+                </span>
                 <span className="tab-person-name">({groom?.shortName || 'Việt Cường'})</span>
               </button>
               <button
@@ -117,7 +131,10 @@ const FloatingActions = ({
                 className={`modal-tab-btn ${activeGiftTab === 'bride' ? 'active' : ''}`}
                 onClick={() => setActiveGiftTab('bride')}
               >
-                <span>🌸 Cô Dâu</span>
+                <span className="modal-tab-title">
+                  <BrideBlossomIcon size={14} />
+                  <span>Cô Dâu</span>
+                </span>
                 <span className="tab-person-name">({bride?.shortName || 'Minh Hồng'})</span>
               </button>
             </div>
@@ -152,7 +169,17 @@ const FloatingActions = ({
                   className={`modal-copy-btn ${copiedKey === activeGiftTab ? 'copied' : ''}`}
                   onClick={() => handleCopy(currentPerson?.accountNumber, activeGiftTab)}
                 >
-                  {copiedKey === activeGiftTab ? '✓ Đã sao chép STK!' : '📋 Sao Chép Số Tài Khoản'}
+                  {copiedKey === activeGiftTab ? (
+                    <>
+                      <CheckIcon size={14} />
+                      <span>Đã sao chép STK!</span>
+                    </>
+                  ) : (
+                    <>
+                      <CopyIcon size={14} />
+                      <span>Sao Chép Số Tài Khoản</span>
+                    </>
+                  )}
                 </button>
 
                 {currentPerson?.qrUrl && (
@@ -163,7 +190,8 @@ const FloatingActions = ({
                     rel="noopener noreferrer"
                     className="modal-download-qr-btn"
                   >
-                    <span>📥 Tải Mã QR Về Máy</span>
+                    <DownloadIcon size={14} />
+                    <span>Tải Mã QR Về Máy</span>
                   </a>
                 )}
               </div>

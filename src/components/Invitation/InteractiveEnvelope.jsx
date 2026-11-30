@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EnvelopeIcon, DiamondSparkIcon } from './LuxuryIcons';
 
 /**
  * InteractiveEnvelope: 3D Wax Seal Envelope Opening Ceremony
@@ -84,9 +85,9 @@ const InteractiveEnvelope = ({ data, onOpen, isOpened, guestName = '' }) => {
           className="envelope-open-action-btn"
           onClick={handleOpen}
         >
-          <span className="open-icon">💌</span>
+          <span className="open-icon"><EnvelopeIcon size={16} /></span>
           <span className="open-text">CHẠM ĐỂ MỞ THIỆP CƯỚI</span>
-          <span className="open-arrow">✨</span>
+          <span className="open-arrow"><DiamondSparkIcon size={14} /></span>
         </button>
 
         <p className="envelope-sub-hint">Bấm vào con dấu sáp hoặc nút trên để mở thiệp</p>

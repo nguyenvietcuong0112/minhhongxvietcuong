@@ -65,7 +65,7 @@ const CoverPreloadSection = ({ data, onStartOpening, onOpen, isOpened, guestName
             className="preload-kenburns-img"
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01657.jpg';
+              e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01786.jpg';
             }}
           />
           <div className="preload-chocolate-overlay" />
@@ -81,7 +81,7 @@ const CoverPreloadSection = ({ data, onStartOpening, onOpen, isOpened, guestName
             className="preload-kenburns-img"
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01657.jpg';
+              e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01786.jpg';
             }}
           />
           <div className="preload-chocolate-overlay" />

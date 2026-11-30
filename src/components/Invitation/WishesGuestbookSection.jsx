@@ -1,4 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import {
+  HeartIcon,
+  EnvelopeIcon,
+  QuillIcon,
+  GroomBowtieIcon,
+  BrideBlossomIcon,
+  DoubleHeartsIcon,
+  RefreshIcon,
+} from './LuxuryIcons';
 
 /**
  * Default starter wishes if Google Sheet is initially empty or offline
@@ -7,7 +16,7 @@ const SEED_WISHES = [
   {
     id: 'seed-1',
     name: 'Gia đình Bác Hùng',
-    message: 'Chúc hai cháu Việt Cường & Minh Hồng trăm năm hòa hợp, đầu bạc răng long, cùng nhau xây đắp tổ ấm ngập tràn hạnh phúc và tiếng cười! 💕',
+    message: 'Chúc hai cháu Việt Cường & Minh Hồng trăm năm hòa hợp, đầu bạc răng long, cùng nhau xây đắp tổ ấm ngập tràn hạnh phúc và tiếng cười!',
     side: 'trai',
     createdAt: 'Hôm qua',
     likes: 12,
@@ -15,7 +24,7 @@ const SEED_WISHES = [
   {
     id: 'seed-2',
     name: 'Dì Thu Trang',
-    message: 'Mừng ngày vui của hai cháu! Chúc cô dâu Minh Hồng luôn rạng ngời xinh đẹp, chúc chú rể Việt Cường luôn vững vàng chở che cho gia đình nhỏ. Hẹn gặp cả nhà ngày 26 và 27/12 nhé! 🌸',
+    message: 'Mừng ngày vui của hai cháu! Chúc cô dâu Minh Hồng luôn rạng ngời xinh đẹp, chúc chú rể Việt Cường luôn vững vàng chở che cho gia đình nhỏ. Hẹn gặp cả nhà ngày 26 và 27/12 nhé!',
     side: 'gai',
     createdAt: 'Hôm qua',
     likes: 9,
@@ -23,7 +32,7 @@ const SEED_WISHES = [
   {
     id: 'seed-3',
     name: 'Hội Bạn Cấp 3',
-    message: 'Cuối cùng thì anh bạn thân Việt Cường cũng rước được nàng về dinh rồi! Chúc hai bạn trăm năm hạnh phúc, sớm sinh quý tử nha 🎉🥂',
+    message: 'Cuối cùng thì anh bạn thân Việt Cường cũng rước được nàng về dinh rồi! Chúc hai bạn trăm năm hạnh phúc, sớm sinh quý tử nha.',
     side: 'chung',
     createdAt: 'Vừa xong',
     likes: 15,
@@ -31,10 +40,10 @@ const SEED_WISHES = [
 ];
 
 const QUICK_WISHES = [
-  'Trăm năm hạnh phúc, vẹn tròn yêu thương! 💖',
-  'Chúc hai bạn sớm đón thiên thần nhỏ! 👶💕',
-  'Chúc tân lang tân nương mãi mãi ngọt ngào như ngày đầu! 🥂',
-  'Một đời an yên, cùng nhau đi đến đầu bạc răng long! 💐',
+  'Trăm năm hạnh phúc, vẹn tròn yêu thương!',
+  'Chúc hai bạn sớm đón thiên thần nhỏ!',
+  'Chúc tân lang tân nương mãi mãi ngọt ngào như ngày đầu!',
+  'Một đời an yên, cùng nhau đi đến đầu bạc răng long!',
 ];
 
 /**
@@ -139,7 +148,7 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
       {showConfetti && (
         <div className="confetti-burst-overlay">
           <div className="confetti-toast">
-            <span className="toast-icon">💖</span>
+            <span className="toast-icon"><HeartIcon size={18} /></span>
             <span>Cảm ơn bạn đã gửi lời chúc phúc ngọt ngào!</span>
           </div>
           {Array.from({ length: 30 }).map((_, i) => (
@@ -153,7 +162,7 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
         <h2 className="section-title">Gửi Lời Chúc Phúc Đến Dâu Rể</h2>
         <div className="section-ornament-line">
           <span className="line" />
-          <span className="knot">💌</span>
+          <span className="knot"><EnvelopeIcon size={18} /></span>
           <span className="line" />
         </div>
         <p className="section-desc">
@@ -165,7 +174,8 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
         {/* Left Column: Form to Write Wish */}
         <div className="wish-form-card">
           <h3 className="form-card-title">
-            <span>✍️</span> Để Lại Lời Chúc
+            <QuillIcon size={17} />
+            <span>Để Lại Lời Chúc</span>
           </h3>
 
           <form onSubmit={handleSubmit} className="wish-actual-form">
@@ -189,21 +199,24 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
                   className={`side-chip-btn ${side === 'trai' ? 'active' : ''}`}
                   onClick={() => setSide('trai')}
                 >
-                  👑 Khách Nhà Trai
+                  <GroomBowtieIcon size={14} />
+                  <span>Khách Nhà Trai</span>
                 </button>
                 <button
                   type="button"
                   className={`side-chip-btn ${side === 'gai' ? 'active' : ''}`}
                   onClick={() => setSide('gai')}
                 >
-                  🌸 Khách Nhà Gái
+                  <BrideBlossomIcon size={14} />
+                  <span>Khách Nhà Gái</span>
                 </button>
                 <button
                   type="button"
                   className={`side-chip-btn ${side === 'chung' ? 'active' : ''}`}
                   onClick={() => setSide('chung')}
                 >
-                  💑 Bạn Chung
+                  <DoubleHeartsIcon size={14} />
+                  <span>Bạn Chung</span>
                 </button>
               </div>
             </div>
@@ -242,7 +255,8 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
               className="wish-submit-btn"
               disabled={submitting || !name.trim() || !message.trim()}
             >
-              {submitting ? 'Đang gửi...' : '💌 GỬI LỜI CHÚC MỪNG'}
+              <EnvelopeIcon size={16} />
+              <span>{submitting ? 'Đang gửi...' : 'GỬI LỜI CHÚC MỪNG'}</span>
             </button>
           </form>
         </div>
@@ -251,7 +265,8 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
         <div className="wishes-feed-card">
           <div className="feed-header-row">
             <h3 className="feed-title">
-              <span>📜</span> Lời Chúc Nhận Được
+              <EnvelopeIcon size={17} />
+              <span>Lời Chúc Nhận Được</span>
             </h3>
             <button
               type="button"
@@ -259,7 +274,8 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
               onClick={fetchWishes}
               title="Làm mới lời chúc"
             >
-              🔄 {loading ? 'Đang tải...' : 'Làm mới'}
+              <RefreshIcon size={13} />
+              <span>{loading ? 'Đang tải...' : 'Làm mới'}</span>
             </button>
           </div>
 
@@ -271,7 +287,13 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
                   <div className="bubble-top-row">
                     <div className="author-wrap">
                       <span className="author-avatar-icon">
-                        {item.side === 'trai' ? '👑' : item.side === 'gai' ? '🌸' : '💖'}
+                        {item.side === 'trai' ? (
+                          <GroomBowtieIcon size={15} />
+                        ) : item.side === 'gai' ? (
+                          <BrideBlossomIcon size={15} />
+                        ) : (
+                          <HeartIcon size={15} />
+                        )}
                       </span>
                       <div className="author-meta">
                         <span className="author-name">{item.name}</span>
@@ -291,7 +313,9 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
                       className={`wish-like-btn ${isLiked ? 'liked' : ''}`}
                       onClick={() => handleLike(item.id)}
                     >
-                      <span className="like-heart">{isLiked ? '❤️' : '🤍'}</span>
+                      <span className="like-heart">
+                        <HeartIcon size={14} />
+                      </span>
                       <span className="like-count">{item.likes || 1}</span>
                     </button>
                   </div>

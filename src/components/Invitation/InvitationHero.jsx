@@ -1,5 +1,13 @@
 import React from 'react';
 import AnimatedWeddingRings from '../AnimatedWeddingRings';
+import {
+  CalendarIcon,
+  ClockIcon,
+  QuillIcon,
+  CameraIcon,
+  EnvelopeIcon,
+  GiftBoxIcon,
+} from './LuxuryIcons';
 
 /**
  * InvitationHero: The grand entrance hero banner of the wedding invitation
@@ -71,7 +79,7 @@ const InvitationHero = ({ data, onScrollTo, guestName = '' }) => {
       <div className="hero-photo-arch-wrap">
         <div className="hero-arch-frame">
           <img
-            src={process.env.PUBLIC_URL + '/photos/HUY01657.jpg'}
+            src={process.env.PUBLIC_URL + '/photos/HUY01351.jpg'}
             alt="Việt Cường & Minh Hồng"
             className="hero-couple-img"
             onError={(e) => {
@@ -89,25 +97,28 @@ const InvitationHero = ({ data, onScrollTo, guestName = '' }) => {
       {/* Quick Navigation Anchor Bar */}
       <nav className="hero-quick-nav">
         <button type="button" onClick={() => onScrollTo('calendar')} className="nav-chip">
-          <span>📅 Lịch Đánh Dấu</span>
+          <CalendarIcon size={14} />
+          <span>Lịch Đánh Dấu</span>
         </button>
         <button type="button" onClick={() => onScrollTo('schedule')} className="nav-chip">
-          <span>⏰ Lịch Trình</span>
+          <ClockIcon size={14} />
+          <span>Lịch Trình</span>
         </button>
         <button type="button" onClick={() => onScrollTo('rsvp')} className="nav-chip rsvp-chip">
-          <span>✍️ Xác Nhận RSVP</span>
-        </button>
-        <button type="button" onClick={() => onScrollTo('story')} className="nav-chip">
-          <span>💍 Chuyện Tình Yêu</span>
+          <QuillIcon size={14} />
+          <span>Xác Nhận RSVP</span>
         </button>
         <button type="button" onClick={() => onScrollTo('gallery')} className="nav-chip">
-          <span>📸 Album Ảnh</span>
+          <CameraIcon size={14} />
+          <span>Album Ảnh</span>
         </button>
         <button type="button" onClick={() => onScrollTo('wishes')} className="nav-chip highlight">
-          <span>💌 Gửi Lời Chúc</span>
+          <EnvelopeIcon size={14} />
+          <span>Gửi Lời Chúc</span>
         </button>
         <button type="button" onClick={() => onScrollTo('gift')} className="nav-chip">
-          <span>🎁 Mừng Cưới</span>
+          <GiftBoxIcon size={14} />
+          <span>Mừng Cưới</span>
         </button>
       </nav>
     </header>

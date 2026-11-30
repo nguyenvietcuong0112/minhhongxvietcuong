@@ -1,5 +1,14 @@
 import React from 'react';
 import CountdownTimer from './CountdownTimer';
+import {
+  RingsCrestIcon,
+  GroomBowtieIcon,
+  BrideBlossomIcon,
+  ManorArchIcon,
+  MapPinIcon,
+  MapFoldIcon,
+  CalendarIcon,
+} from './LuxuryIcons';
 
 /**
  * ScheduleSection: 2-Day Wedding Event Schedule
@@ -38,7 +47,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
         <h2 className="section-title">Thời Gian & Địa Điểm Tổ Chức</h2>
         <div className="section-ornament-line">
           <span className="line" />
-          <span className="knot">✦</span>
+          <span className="knot"><RingsCrestIcon size={20} /></span>
           <span className="line" />
         </div>
         <p className="section-desc">
@@ -53,7 +62,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           className={`schedule-tab-btn ${currentKey === 'trai' ? 'active' : ''}`}
           onClick={() => onTabChange('trai')}
         >
-          <span className="tab-icon">👑</span>
+          <span className="tab-icon"><GroomBowtieIcon size={20} /></span>
           <div className="tab-text-wrap">
             <span className="tab-label">TIỆC NHÀ TRAI</span>
             <span className="tab-date">Tiệc T7 26.12 (16:30) • Lễ CN 27.12</span>
@@ -66,7 +75,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           className={`schedule-tab-btn ${currentKey === 'gai' ? 'active' : ''}`}
           onClick={() => onTabChange('gai')}
         >
-          <span className="tab-icon">🌸</span>
+          <span className="tab-icon"><BrideBlossomIcon size={20} /></span>
           <div className="tab-text-wrap">
             <span className="tab-label">TIỆC NHÀ GÁI</span>
             <span className="tab-date">Thứ Bảy 26.12 (16:30)</span>
@@ -79,7 +88,10 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
       <div className="schedule-card-main" data-aos="fade-up" data-aos-delay="150">
         {/* Date Header Banner */}
         <div className="schedule-card-header">
-          <span className="schedule-day-badge">{activeDay.badge}</span>
+          <span className="schedule-day-badge">
+            {currentKey === 'gai' ? <BrideBlossomIcon size={13} /> : <GroomBowtieIcon size={13} />}
+            <span>{activeDay.badge}</span>
+          </span>
           <h3 className="schedule-card-title">{activeDay.title}</h3>
           
           <div className="schedule-date-badge-row">
@@ -123,12 +135,15 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
         {/* Venue Information Box */}
         <div className="schedule-venue-box">
           <div className="venue-icon-wrapper">
-            <span className="venue-icon">🏰</span>
+            <span className="venue-icon"><ManorArchIcon size={24} /></span>
           </div>
           <div className="venue-info">
             <p className="venue-subtitle">ĐỊA ĐIỂM TỔ CHỨC</p>
             <h4 className="venue-name">{activeDay.venueName}</h4>
-            <p className="venue-address">📍 {activeDay.venueAddress}</p>
+            <p className="venue-address">
+              <MapPinIcon size={14} />
+              <span>{activeDay.venueAddress}</span>
+            </p>
           </div>
         </div>
 
@@ -153,7 +168,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
             rel="noopener noreferrer"
             className="schedule-action-btn map-btn"
           >
-            <span className="btn-icon">🗺️</span>
+            <span className="btn-icon"><MapFoldIcon size={16} /></span>
             <span>Mở Bản Đồ Chỉ Đường (Google Maps)</span>
           </a>
 
@@ -163,7 +178,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
             rel="noopener noreferrer"
             className="schedule-action-btn cal-btn"
           >
-            <span className="btn-icon">📅</span>
+            <span className="btn-icon"><CalendarIcon size={16} /></span>
             <span>Thêm Vào Lịch Điện Thoại</span>
           </a>
         </div>
