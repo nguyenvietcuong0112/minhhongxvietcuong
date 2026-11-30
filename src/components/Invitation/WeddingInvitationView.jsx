@@ -154,20 +154,6 @@ const WeddingInvitationView = ({
         </div>
       )}
 
-      {/* Subtle Ambient Warm Champagne Light Motes */}
-      {isOpened && (
-        <div className="editorial-ambient-motes" aria-hidden="true">
-          <span className="ambient-mote m1" />
-          <span className="ambient-mote m2" />
-          <span className="ambient-mote m3" />
-          <span className="ambient-mote m4" />
-          <span className="ambient-mote m5" />
-          <span className="ambient-mote m6" />
-          <span className="ambient-mote m7" />
-          <span className="ambient-mote m8" />
-        </div>
-      )}
-
       {/* 1. Fullscreen Royal Song Phụng Preload Cover Screen */}
       {!isOpened && (
         <CoverPreloadSection
