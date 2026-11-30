@@ -109,10 +109,12 @@ const CoverPreloadSection = ({ data, onStartOpening, onOpen, isOpened, guestName
               <h1 className="minimal-person-name">{bride.fullName || 'Lê Minh Hồng'}</h1>
             </div>
 
-            <span className="minimal-cover-rule" aria-hidden="true" />
-
-            <div className="minimal-cover-meta">
-              <p className="minimal-cover-date">26 — 27 . 12 . 2026</p>
+            <div className="minimal-cover-date-band">
+              <span className="minimal-date-weekday">THỨ BẢY &amp; CHỦ NHẬT</span>
+              <div className="minimal-date-display">
+                <span className="date-days">26 — 27</span>
+                <span className="date-month-year"> . 12 . 2026</span>
+              </div>
               <p className="minimal-cover-place">Tư Gia Nhà Gái &amp; Nhà Trai • Hà Nội</p>
             </div>
 
