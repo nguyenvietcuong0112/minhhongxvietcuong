@@ -40,12 +40,12 @@ const CoupleIntroSection = ({ groom, bride }) => {
         <div className="nk-row nk-row-groom">
           <div className="nk-photo-frame" data-aos="fade-right">
             <img
-              src={groom.avatar || process.env.PUBLIC_URL + '/photos/HUY01903.jpg'}
+              src={groom.avatar || process.env.PUBLIC_URL + '/photos/HUY00403.jpg'}
               alt={groom.fullName || 'Nguyễn Việt Cường'}
               className="nk-portrait-img"
               onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01903.jpg';
+                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY00403.jpg';
               }}
             />
           </div>
