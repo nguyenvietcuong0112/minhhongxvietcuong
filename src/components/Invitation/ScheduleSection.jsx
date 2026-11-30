@@ -86,101 +86,103 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
 
       {/* Main Schedule Showcase Card */}
       <div className="schedule-card-main" data-aos="fade-up" data-aos-delay="150">
-        {/* Date Header Banner */}
-        <div className="schedule-card-header">
-          <span className="schedule-day-badge">
-            {currentKey === 'gai' ? <BrideBlossomIcon size={13} /> : <GroomBowtieIcon size={13} />}
-            <span>{activeDay.badge}</span>
-          </span>
-          <h3 className="schedule-card-title">{activeDay.title}</h3>
-          
-          <div className="schedule-date-badge-row">
-            <div className="solar-date-highlight">
-              <span className="weekday">{activeDay.dayOfWeek}</span>
-              <span className="date-number">{activeDay.solarDate}</span>
-            </div>
-            <div className="lunar-date-sub">
-              (Tức ngày {activeDay.lunarDate})
-            </div>
-          </div>
-        </div>
-
-        {/* Live Countdown Clock for this specific day */}
-        <div className="schedule-countdown-wrapper">
-          <CountdownTimer
-            targetDate={activeDay.targetDate}
-            title={`Đếm ngược đến ${activeDay.dayOfWeek}, ${activeDay.solarDate}`}
-          />
-        </div>
-
-        {/* Timeline Events Breakdown */}
-        <div className="schedule-timeline-list">
-          <h4 className="timeline-block-title">CHƯƠNG TRÌNH NGÀY LỄ</h4>
-          <div className="timeline-items">
-            {activeDay.events.map((ev, i) => (
-              <div key={i} className="timeline-item">
-                <div className="timeline-time-col">
-                  <span className="time-bubble">{ev.time}</span>
-                  {i < activeDay.events.length - 1 && <span className="timeline-connector-bar" />}
-                </div>
-                <div className="timeline-content-col">
-                  <h5 className="event-item-title">{ev.title}</h5>
-                  <p className="event-item-desc">{ev.desc}</p>
-                </div>
+        <div key={currentKey} className="schedule-panel-anim">
+          {/* Date Header Banner */}
+          <div className="schedule-card-header">
+            <span className="schedule-day-badge">
+              {currentKey === 'gai' ? <BrideBlossomIcon size={13} /> : <GroomBowtieIcon size={13} />}
+              <span>{activeDay.badge}</span>
+            </span>
+            <h3 className="schedule-card-title">{activeDay.title}</h3>
+            
+            <div className="schedule-date-badge-row">
+              <div className="solar-date-highlight">
+                <span className="weekday">{activeDay.dayOfWeek}</span>
+                <span className="date-number">{activeDay.solarDate}</span>
               </div>
-            ))}
+              <div className="lunar-date-sub">
+                (Tức ngày {activeDay.lunarDate})
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Venue Information Box */}
-        <div className="schedule-venue-box">
-          <div className="venue-icon-wrapper">
-            <span className="venue-icon"><ManorArchIcon size={24} /></span>
+          {/* Live Countdown Clock for this specific day */}
+          <div className="schedule-countdown-wrapper">
+            <CountdownTimer
+              targetDate={activeDay.targetDate}
+              title={`Đếm ngược đến ${activeDay.dayOfWeek}, ${activeDay.solarDate}`}
+            />
           </div>
-          <div className="venue-info">
-            <p className="venue-subtitle">ĐỊA ĐIỂM TỔ CHỨC</p>
-            <h4 className="venue-name">{activeDay.venueName}</h4>
-            <p className="venue-address">
-              <MapPinIcon size={14} />
-              <span>{activeDay.venueAddress}</span>
-            </p>
+
+          {/* Timeline Events Breakdown */}
+          <div className="schedule-timeline-list">
+            <h4 className="timeline-block-title">CHƯƠNG TRÌNH NGÀY LỄ</h4>
+            <div className="timeline-items">
+              {activeDay.events.map((ev, i) => (
+                <div key={i} className="timeline-item">
+                  <div className="timeline-time-col">
+                    <span className="time-bubble">{ev.time}</span>
+                    {i < activeDay.events.length - 1 && <span className="timeline-connector-bar" />}
+                  </div>
+                  <div className="timeline-content-col">
+                    <h5 className="event-item-title">{ev.title}</h5>
+                    <p className="event-item-desc">{ev.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Interactive Google Map Visual Embed */}
-        <div className="schedule-map-embed-wrapper">
-          <iframe
-            title={`Bản đồ chỉ đường - ${activeDay.venueName}`}
-            src={`https://maps.google.com/maps?q=${encodeURIComponent(activeDay.mapEmbedQuery || activeDay.venueAddress)}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
-            width="100%"
-            height="220"
-            className="venue-map-iframe"
-            allowFullScreen=""
-            loading="lazy"
-          />
-        </div>
+          {/* Venue Information Box */}
+          <div className="schedule-venue-box">
+            <div className="venue-icon-wrapper">
+              <span className="venue-icon"><ManorArchIcon size={24} /></span>
+            </div>
+            <div className="venue-info">
+              <p className="venue-subtitle">ĐỊA ĐIỂM TỔ CHỨC</p>
+              <h4 className="venue-name">{activeDay.venueName}</h4>
+              <p className="venue-address">
+                <MapPinIcon size={14} />
+                <span>{activeDay.venueAddress}</span>
+              </p>
+            </div>
+          </div>
 
-        {/* Action Buttons: Google Maps & Add to Calendar */}
-        <div className="schedule-actions-row">
-          <a
-            href={activeDay.mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="schedule-action-btn map-btn"
-          >
-            <span className="btn-icon"><MapFoldIcon size={16} /></span>
-            <span>Mở Bản Đồ Chỉ Đường (Google Maps)</span>
-          </a>
+          {/* Interactive Google Map Visual Embed */}
+          <div className="schedule-map-embed-wrapper">
+            <iframe
+              title={`Bản đồ chỉ đường - ${activeDay.venueName}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(activeDay.mapEmbedQuery || activeDay.venueAddress)}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
+              width="100%"
+              height="220"
+              className="venue-map-iframe"
+              allowFullScreen=""
+              loading="lazy"
+            />
+          </div>
 
-          <a
-            href={getGoogleCalendarUrl(activeDay)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="schedule-action-btn cal-btn"
-          >
-            <span className="btn-icon"><CalendarIcon size={16} /></span>
-            <span>Thêm Vào Lịch Điện Thoại</span>
-          </a>
+          {/* Action Buttons: Google Maps & Add to Calendar */}
+          <div className="schedule-actions-row">
+            <a
+              href={activeDay.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="schedule-action-btn map-btn"
+            >
+              <span className="btn-icon"><MapFoldIcon size={16} /></span>
+              <span>Mở Bản Đồ Chỉ Đường (Google Maps)</span>
+            </a>
+
+            <a
+              href={getGoogleCalendarUrl(activeDay)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="schedule-action-btn cal-btn"
+            >
+              <span className="btn-icon"><CalendarIcon size={16} /></span>
+              <span>Thêm Vào Lịch Điện Thoại</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

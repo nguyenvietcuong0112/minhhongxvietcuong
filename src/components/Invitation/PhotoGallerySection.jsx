@@ -118,6 +118,7 @@ const PhotoGallerySection = ({ gallery }) => {
               </button>
 
               <img
+                key={selectedIdx}
                 src={selectedPhoto.url}
                 alt={selectedPhoto.title}
                 className="lightbox-full-img"

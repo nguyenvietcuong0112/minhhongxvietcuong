@@ -92,7 +92,14 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
                     }
                   >
                     <span className="day-num">{day}</span>
-                    {isDay26 && <span className="day-marker-dot marker-gai" aria-hidden="true" />}
+                    {isDay26 && (
+                      <>
+                        <svg className="day-drawn-ring" viewBox="0 0 44 44" aria-hidden="true">
+                          <circle cx="22" cy="22" r="18.5" />
+                        </svg>
+                        <span className="day-marker-dot marker-gai" aria-hidden="true" />
+                      </>
+                    )}
                     {isDay27 && <span className="day-marker-heart marker-trai" aria-hidden="true">♥</span>}
                   </div>
                 );

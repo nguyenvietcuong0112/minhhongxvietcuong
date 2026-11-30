@@ -6573,4 +6573,207 @@ body,
   transform: scale(0.98);
 }
 
+/* =========================================================
+   LUXURY EDITORIAL MOTION EFFECTS
+   ========================================================= */
+
+/* 1. Whisper-quiet Warm Champagne Ambient Light Motes */
+.editorial-ambient-motes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.ambient-mote {
+  position: absolute;
+  top: -8%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(223, 192, 136, 0.85) 0%, rgba(197, 163, 106, 0.12) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(197, 163, 106, 0.35);
+  opacity: 0;
+  animation: moteFloatDown 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-mote.m1 { left: 9%; width: 4px; height: 4px; animation-duration: 19s; animation-delay: -2s; }
+.ambient-mote.m2 { left: 21%; width: 6px; height: 6px; animation-duration: 24s; animation-delay: -8s; }
+.ambient-mote.m3 { left: 36%; width: 4px; height: 4px; animation-duration: 21s; animation-delay: -13s; }
+.ambient-mote.m4 { left: 52%; width: 5px; height: 5px; animation-duration: 26s; animation-delay: -5s; }
+.ambient-mote.m5 { left: 67%; width: 6px; height: 6px; animation-duration: 20s; animation-delay: -11s; }
+.ambient-mote.m6 { left: 79%; width: 4px; height: 4px; animation-duration: 23s; animation-delay: -16s; }
+.ambient-mote.m7 { left: 89%; width: 5px; height: 5px; animation-duration: 18s; animation-delay: -4s; }
+.ambient-mote.m8 { left: 95%; width: 4px; height: 4px; animation-duration: 25s; animation-delay: -14s; }
+
+@keyframes moteFloatDown {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(18px, 52vh, 0) scale(1);
+    opacity: 0.42;
+  }
+  88% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate3d(-12px, 106vh, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* 2. Editorial Photography Curtain-Reveal (Developing Film Effect) */
+[data-aos].nk-photo-frame,
+[data-aos].nk-collage-tile,
+.hero-magazine-header [data-aos].hero-editorial-photo-wrap {
+  clip-path: inset(12% 0 0 0);
+  transition-property: transform, opacity, clip-path;
+  transition-duration: 1.08s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-aos].nk-photo-frame.aos-animate,
+[data-aos].nk-collage-tile.aos-animate,
+.hero-magazine-header [data-aos].hero-editorial-photo-wrap.aos-animate {
+  clip-path: inset(0 0 0 0);
+}
+
+/* 3. Staggered Hero Typography Arrival when Curtain Opens */
+.invitation-main-content.is-revealed .hero-masthead-bar {
+  animation: heroRiseFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.invitation-main-content.is-revealed .hero-overline-label {
+  animation: heroRiseFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.invitation-main-content.is-revealed .hero-couple-display {
+  animation: heroRiseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.invitation-main-content.is-revealed .hero-date-architectural {
+  animation: heroRiseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.invitation-main-content.is-revealed .hero-editorial-quote {
+  animation: heroRiseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.invitation-main-content.is-revealed .hero-scroll-cue {
+  animation: heroRiseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+@keyframes heroRiseFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 4. Calendar Day 26 Drawn Gold Ring + Day 27 Subtle Halo Pulse */
+.day-drawn-ring {
+  position: absolute;
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.day-drawn-ring circle {
+  fill: none;
+  stroke: rgba(197, 163, 106, 0.82);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.aos-animate .day-drawn-ring circle {
+  stroke-dashoffset: 0;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-27 {
+  animation: weddingDayHalo 2.8s ease-in-out infinite;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26:hover,
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-27:hover {
+  transform: translateY(-2px) !important;
+}
+
+@keyframes weddingDayHalo {
+  0%, 100% {
+    box-shadow: 0 6px 14px -4px rgba(53, 35, 31, 0.38), 0 0 0 0 rgba(197, 163, 106, 0.45);
+  }
+  50% {
+    box-shadow: 0 8px 18px -4px rgba(53, 35, 31, 0.48), 0 0 0 6px rgba(197, 163, 106, 0);
+  }
+}
+
+/* 5. Schedule Tab Switch Smooth Fade + Lightbox Crossfade */
+.schedule-panel-anim {
+  animation: schedulePanelIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes schedulePanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.lightbox-full-img {
+  animation: lightboxImageIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lightboxImageIn {
+  from {
+    opacity: 0.4;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-ambient-motes,
+  .ambient-mote {
+    display: none !important;
+    animation: none !important;
+  }
+  .day-drawn-ring circle,
+  .wedding-invitation-app.mobile-pro-theme .day-cell.day-27,
+  .schedule-panel-anim,
+  .lightbox-full-img {
+    animation: none !important;
+    transition: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  [data-aos].nk-photo-frame,
+  [data-aos].nk-collage-tile,
+  .hero-magazine-header [data-aos].hero-editorial-photo-wrap {
+    clip-path: none !important;
+  }
+}
+
+
 
