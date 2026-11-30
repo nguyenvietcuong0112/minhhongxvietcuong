@@ -40,12 +40,12 @@ const CoupleIntroSection = ({ groom, bride }) => {
         <div className="nk-row nk-row-groom">
           <div className="nk-photo-frame" data-aos="fade-right">
             <img
-              src={groom.avatar || process.env.PUBLIC_URL + '/photos/HUY00403.jpg'}
+              src={groom.avatar || process.env.PUBLIC_URL + '/photos/HUY01215.jpg'}
               alt={groom.fullName || 'Nguyễn Việt Cường'}
               className="nk-portrait-img"
               onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY00403.jpg';
+                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY01215.jpg';
               }}
             />
           </div>
@@ -95,12 +95,12 @@ const CoupleIntroSection = ({ groom, bride }) => {
 
           <div className="nk-photo-frame" data-aos="fade-left">
             <img
-              src={bride.avatar || process.env.PUBLIC_URL + '/photos/HUY00367.jpg'}
+              src={bride.avatar || process.env.PUBLIC_URL + '/photos/HUY00998.jpg'}
               alt={bride.fullName || 'Lê Minh Hồng'}
               className="nk-portrait-img"
               onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY00367.jpg';
+                e.currentTarget.src = process.env.PUBLIC_URL + '/photos/HUY00998.jpg';
               }}
             />
           </div>
