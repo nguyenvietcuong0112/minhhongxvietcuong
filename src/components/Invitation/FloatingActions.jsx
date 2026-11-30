@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   MusicNoteIcon,
   GiftBoxIcon,
+  CalendarIcon,
+  QuillIcon,
   GroomBowtieIcon,
   BrideBlossomIcon,
   CopyIcon,
@@ -12,13 +14,13 @@ import {
 /**
  * FloatingActions:
  * 1. Fixed floating spinning music disc (top right)
- * 2. Fixed floating bouncing gift button (bottom right)
+ * 2. Fixed floating action dock (bottom right): Xác nhận tham dự, Gửi lời chúc, Mừng cưới
  * 3. Modal Gift with VietQR & 1-click copy STK
- * Matches the exact floating UI behavior of baoquyenwedding.net
  */
 const FloatingActions = ({
   audioPlaying,
   onToggleAudio,
+  onScrollTo,
   groom,
   bride,
   songTitle = 'Dắt Anh Về Nhà',
@@ -70,16 +72,38 @@ const FloatingActions = ({
         </button>
       </div>
 
-      {/* 2. Floating Gift Button (Fixed Bottom-Right) */}
-      <div className="floating-gift-module">
+      {/* 2. Floating Action Dock (Fixed Bottom-Right: Xác nhận tham dự, Gửi lời chúc, Mừng cưới) */}
+      <div className="floating-gift-module floating-actions-dock" role="navigation" aria-label="Thao tác nhanh">
         <button
           type="button"
-          className="floating-gift-btn animate-bounce"
+          className="floating-quick-btn"
+          onClick={() => onScrollTo && onScrollTo('rsvp')}
+          title="Xác nhận tham dự"
+          aria-label="Đi tới phần xác nhận tham dự"
+        >
+          <span className="floating-quick-icon"><CalendarIcon size={14} /></span>
+          <span className="floating-quick-label">Xác nhận tham dự</span>
+        </button>
+
+        <button
+          type="button"
+          className="floating-quick-btn"
+          onClick={() => onScrollTo && onScrollTo('wishes')}
+          title="Gửi lời chúc"
+          aria-label="Đi tới phần gửi lời chúc"
+        >
+          <span className="floating-quick-icon"><QuillIcon size={14} /></span>
+          <span className="floating-quick-label">Gửi lời chúc</span>
+        </button>
+
+        <button
+          type="button"
+          className="floating-gift-btn"
           onClick={() => setIsGiftModalOpen(true)}
           title="Hộp mừng cưới (Gửi quà & QR)"
           aria-label="Mở hộp mừng cưới"
         >
-          <span className="gift-btn-icon"><GiftBoxIcon size={21} /></span>
+          <span className="gift-btn-icon"><GiftBoxIcon size={20} /></span>
           <span className="gift-btn-tooltip">Mừng Cưới</span>
         </button>
       </div>

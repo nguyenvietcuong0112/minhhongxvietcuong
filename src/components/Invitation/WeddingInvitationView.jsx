@@ -165,11 +165,12 @@ const WeddingInvitationView = ({
         />
       )}
 
-      {/* 2. Floating Persistent Action Controls (Music Disc & Gift Button with Modal) */}
+      {/* 2. Floating Persistent Action Controls (Music Disc, Quick Actions & Gift Button) */}
       {isOpened && (
         <FloatingActions
           audioPlaying={audioPlaying}
           onToggleAudio={onToggleAudio}
+          onScrollTo={scrollToSection}
           groom={invitationData.groom}
           bride={invitationData.bride}
           songTitle={invitationData.songTitle || 'Dắt Anh Về Nhà'}

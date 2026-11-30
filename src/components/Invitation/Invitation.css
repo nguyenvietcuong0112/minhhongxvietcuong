@@ -3348,24 +3348,25 @@ body.is-invitation-mode textarea {
 
 .gift-btn-tooltip {
   position: absolute;
-  right: 58px;
+  bottom: calc(100% + 10px);
+  right: 0;
   background: rgba(53, 35, 31, 0.94);
   color: #EDE3D5;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   padding: 5px 12px;
   border-radius: 12px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translateX(10px);
+  transform: translateY(6px);
   transition: opacity 0.25s, transform 0.25s;
   border: 1px solid rgba(197, 163, 106, 0.45);
 }
 
 .floating-gift-btn:hover .gift-btn-tooltip {
   opacity: 1;
-  transform: translateX(0);
+  transform: translateY(0);
 }
 
 /* Gift Modal Popup */
@@ -6716,6 +6717,83 @@ body,
   [data-aos].nk-collage-tile,
   .hero-magazine-header [data-aos].hero-editorial-photo-wrap {
     clip-path: none !important;
+  }
+}
+
+/* =========================================================
+   FLOATING QUICK ACTION DOCK BESIDE GIFT BUTTON
+   ========================================================= */
+.floating-actions-dock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+}
+
+.floating-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(150, 116, 95, 0.36);
+  color: #35231F;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(53, 35, 31, 0.22);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  outline: none;
+}
+
+.floating-quick-btn:hover {
+  transform: translateY(-2px);
+  background: #FAF7F2;
+  border-color: #8A6A38;
+  box-shadow: 0 12px 24px -6px rgba(53, 35, 31, 0.28);
+}
+
+.floating-quick-btn:active {
+  transform: translateY(0);
+}
+
+.floating-quick-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A6A38;
+  line-height: 1;
+}
+
+.floating-quick-label {
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .floating-actions-dock {
+    gap: 6px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .floating-quick-btn {
+    height: 39px;
+    padding: 0 11px;
+    gap: 5px;
+    font-size: 0.71rem;
+  }
+
+  .floating-quick-icon svg {
+    width: 12px;
+    height: 12px;
   }
 }
 
