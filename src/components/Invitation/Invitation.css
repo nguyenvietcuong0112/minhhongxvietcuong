@@ -6396,43 +6396,61 @@ body,
   margin: 0 auto;
 }
 
-.wedding-invitation-app.mobile-pro-theme .day-cell.day-26 {
-  background: rgba(197, 163, 106, 0.14) !important;
-  border: 1.5px solid #96745F !important;
-  color: #35231F !important;
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26,
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-27 {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   transform: none !important;
+  cursor: pointer;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26 {
+  color: #35231F !important;
 }
 
 .wedding-invitation-app.mobile-pro-theme .day-cell.day-27 {
-  background: #35231F !important;
-  border: 1.5px solid #35231F !important;
   color: #FAF4EC !important;
-  box-shadow: 0 6px 14px -4px rgba(53, 35, 31, 0.32) !important;
-  transform: none !important;
+}
+
+.day-heart-bg {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+  overflow: visible;
+  z-index: 1;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26 .day-heart-shape {
+  fill: rgba(197, 163, 106, 0.14);
+  stroke: #96745F;
+  stroke-width: 1.5;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-27 .day-heart-shape {
+  fill: #35231F;
+  stroke: #35231F;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 5px 10px rgba(53, 35, 31, 0.26));
+  transition: fill 0.25s ease;
+}
+
+.wedding-invitation-app.mobile-pro-theme .day-cell.day-26:hover .day-heart-shape {
+  fill: rgba(197, 163, 106, 0.24);
 }
 
 .wedding-invitation-app.mobile-pro-theme .day-cell.day-26 .day-num,
 .wedding-invitation-app.mobile-pro-theme .day-cell.day-27 .day-num {
+  position: relative;
+  z-index: 2;
   font-weight: 700;
+  font-size: 0.85rem;
   line-height: 1;
-}
-
-.day-marker-dot {
-  position: absolute;
-  bottom: 5px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #8A6A38;
-}
-
-.day-marker-heart {
-  position: absolute;
-  bottom: 4px;
-  font-size: 0.54rem;
-  line-height: 1;
-  color: #DFC088;
+  transform: translateY(-2px);
 }
 
 /* =========================================================

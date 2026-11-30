@@ -91,9 +91,20 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
                         : `Ngày ${day} tháng 12`
                     }
                   >
+                    {(isDay26 || isDay27) && (
+                      <svg
+                        className="day-heart-bg"
+                        viewBox="0 0 44 40"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          className="day-heart-shape"
+                          d="M22 9.5C19.6 3.6 9.8 2.4 5.6 8.2C1.6 13.7 3.5 22.8 22 36.2C40.5 22.8 42.4 13.7 38.4 8.2C34.2 2.4 24.4 3.6 22 9.5Z"
+                        />
+                      </svg>
+                    )}
                     <span className="day-num">{day}</span>
-                    {isDay26 && <span className="day-marker-dot marker-gai" aria-hidden="true" />}
-                    {isDay27 && <span className="day-marker-heart marker-trai" aria-hidden="true">♥</span>}
                   </div>
                 );
               })}
