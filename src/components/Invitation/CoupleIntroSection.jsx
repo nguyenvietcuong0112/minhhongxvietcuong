@@ -57,7 +57,7 @@ const CoupleIntroSection = ({ groom, bride }) => {
               <p>Ông: <strong>{groom.father || 'Nguyễn Xuân Tường'}</strong></p>
               <p>Bà: <strong>{groom.mother || 'Nguyễn Thị Cương'}</strong></p>
             </div>
-            <p className="nk-house-location">Thôn Bầu, Thiên Lộc, Hà Nội</p>
+            <p className="nk-house-location">{groom.address || 'Thôn Viên Nội, Phúc Thịnh, Hà Nội'}</p>
             <div className="nk-child-name-block">
               <span className="nk-role-caption">Chú Rể • Trưởng Nam</span>
               <strong className="nk-person-script">{groom.fullName || 'Nguyễn Việt Cường'}</strong>
@@ -80,7 +80,7 @@ const CoupleIntroSection = ({ groom, bride }) => {
               <p>Ông: <strong>{bride.father || 'Lê Hồng Minh'}</strong></p>
               <p>Bà: <strong>{bride.mother || 'Lê Thị Mừng'}</strong></p>
             </div>
-            <p className="nk-house-location">Thôn Bầu, Thiên Lộc, Hà Nội</p>
+            <p className="nk-house-location">{bride.address || 'Thôn Bầu, Thiên Lộc, Hà Nội'}</p>
             <div className="nk-child-name-block">
               <span className="nk-role-caption">Cô Dâu • Út Nữ</span>
               <strong className="nk-person-script">{bride.fullName || 'Lê Minh Hồng'}</strong>
