@@ -23,7 +23,7 @@ const FloatingActions = ({
   onScrollTo,
   groom,
   bride,
-  songTitle = 'Dắt Anh Về Nhà',
+  songTitle = 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
 }) => {
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
   const [activeGiftTab, setActiveGiftTab] = useState('groom'); // 'groom' or 'bride'
