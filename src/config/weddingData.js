@@ -232,7 +232,7 @@ export const DEFAULT_INVITATION_DATA = {
     shortName: 'Minh Hồng',
     birthYear: '2002',
     role: 'Út Nữ • Nhâm Ngọ (2002)',
-    avatar: process.env.PUBLIC_URL + '/photos/HUY00998.jpg',
+    avatar: process.env.PUBLIC_URL + '/photos/HUY00367.jpg',
     father: 'Lê Hồng Minh',
     mother: 'Lê Thị Mừng',
     address: 'Thôn Bầu, Thiên Lộc, Hà Nội',
