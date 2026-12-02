@@ -159,8 +159,8 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                   >
                     <span className="choice-icon"><GroomBowtieIcon size={20} /></span>
                     <div className="choice-text">
-                      <span className="choice-title">Tiệc Nhà Trai</span>
-                      <span className="choice-sub">Thứ Bảy 26.12 • 16:30 (Tư gia Phúc Thịnh, Hà Nội)</span>
+                      <span className="choice-title">Nhà Trai</span>
+                      <span className="choice-sub">Tiệc Thứ 7 (26.12 - 16:30) • Đại Lễ CN (27.12)</span>
                     </div>
                   </button>
 
@@ -171,8 +171,8 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                   >
                     <span className="choice-icon"><BrideBlossomIcon size={20} /></span>
                     <div className="choice-text">
-                      <span className="choice-title">Tiệc Nhà Gái</span>
-                      <span className="choice-sub">Thứ Bảy 26.12 • 16:30 (Tư gia Thiên Lộc, Hà Nội)</span>
+                      <span className="choice-title">Nhà Gái</span>
+                      <span className="choice-sub">Tiệc Thứ 7 (26.12 - 16:30) • Lễ Vu Quy CN (27.12)</span>
                     </div>
                   </button>
 
@@ -184,7 +184,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
                     <span className="choice-icon"><DoubleHeartsIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Cả Hai Ngày</span>
-                      <span className="choice-sub">Tiệc T7 (26.12 - 16:30) &amp; Lễ CN (27.12)</span>
+                      <span className="choice-sub">Tiệc Thứ 7 (26.12) &amp; Đại Lễ / Vu Quy CN (27.12)</span>
                     </div>
                   </button>
 

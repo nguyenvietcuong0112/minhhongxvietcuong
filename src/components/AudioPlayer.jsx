@@ -15,7 +15,7 @@ export const getYouTubeVideoId = (url) => {
  * AudioPlayer: Single-instance audio player.
  * Eliminates duplicate playing/echoing by maintaining strictly ONE player.
  */
-const AudioPlayer = ({ isPlaying, musicUrl }) => {
+const AudioPlayer = ({ isPlaying, musicUrl, onEnded }) => {
   const ytVideoId = getYouTubeVideoId(musicUrl);
   const iframeRef = useRef(null);
   const audioRef = useRef(null);
@@ -34,16 +34,14 @@ const AudioPlayer = ({ isPlaying, musicUrl }) => {
     }
   }, [isPlaying, ytVideoId]);
 
-  // Sync direct audio playback with isPlaying
+  // Sync direct audio playback with isPlaying & track switches
   useEffect(() => {
     const audioEl = audioRef.current;
     if (ytVideoId || !musicUrl || !audioEl) return;
 
     audioEl.volume = 0.7;
     if (isPlaying) {
-      if (audioEl.paused) {
-        audioEl.play().catch(() => {});
-      }
+      audioEl.play().catch(() => {});
     } else if (!audioEl.paused) {
       audioEl.pause();
     }
@@ -77,7 +75,8 @@ const AudioPlayer = ({ isPlaying, musicUrl }) => {
           ref={audioRef}
           src={musicUrl}
           preload="auto"
-          loop
+          loop={!onEnded}
+          onEnded={onEnded}
           playsInline
         />
       )}

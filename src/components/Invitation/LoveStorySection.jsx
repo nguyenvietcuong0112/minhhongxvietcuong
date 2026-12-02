@@ -1,4 +1,5 @@
 import React from 'react';
+import { RingsCrestIcon } from './LuxuryIcons';
 
 /**
  * LoveStorySection: Romantic timeline of the couple's relationship
@@ -14,7 +15,7 @@ const LoveStorySection = ({ stories }) => {
         <h2 className="section-title">Chuyện Tình Yêu Chúng Mình</h2>
         <div className="section-ornament-line">
           <span className="line" />
-          <span className="knot">💍</span>
+          <span className="knot"><RingsCrestIcon size={20} /></span>
           <span className="line" />
         </div>
         <p className="section-desc">

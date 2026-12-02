@@ -32,6 +32,10 @@ const WeddingInvitationView = ({
   invitationData,
   audioPlaying,
   onToggleAudio,
+  songTitle,
+  songShortTitle,
+  hasPlaylist = false,
+  onNextTrack,
 }) => {
   // Check URL params for preselected tab: ?nha=trai or ?nha=gai
   const [activeTab, setActiveTab] = useState(() => {
@@ -173,7 +177,10 @@ const WeddingInvitationView = ({
           onScrollTo={scrollToSection}
           groom={invitationData.groom}
           bride={invitationData.bride}
-          songTitle={invitationData.songTitle || 'Cưới Thôi - Masew x Masiu x B Ray x TAP'}
+          songTitle={songTitle || invitationData.songTitle || 'Cưới Thôi - Masew x Masiu x B Ray x TAP'}
+          songShortTitle={songShortTitle || 'Cưới Thôi'}
+          hasPlaylist={hasPlaylist}
+          onNextTrack={onNextTrack}
         />
       )}
 

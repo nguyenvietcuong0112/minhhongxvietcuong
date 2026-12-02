@@ -715,7 +715,8 @@ body.is-invitation-mode textarea {
 }
 
 .tab-date {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
   color: rgba(255, 255, 255, 0.85);
   display: block;
 }
@@ -3243,12 +3244,56 @@ body.is-invitation-mode textarea {
 /* =========================================================
    2. FLOATING PERSISTENT CONTROLS (MUSIC & GIFT BUTTONS)
    ========================================================= */
-/* Floating Music Disc (Fixed Top Right) */
+/* Floating Music Disc & Track Switcher (Fixed Top Right) */
 .floating-music-module {
   position: fixed;
   top: 18px;
   right: 18px;
   z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.floating-track-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(150, 116, 95, 0.34);
+  color: #35231F;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px -4px rgba(53, 35, 31, 0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  outline: none;
+}
+
+.floating-track-btn:hover {
+  transform: translateY(-1px);
+  background: #FAF7F2;
+  border-color: #8A6A38;
+}
+
+.floating-track-btn .luxury-svg-icon {
+  color: #8A6A38;
+}
+
+@media (max-width: 767px) {
+  .floating-track-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 0.64rem;
+    gap: 4px;
+  }
 }
 
 .floating-music-disc-btn {
@@ -4111,9 +4156,17 @@ body.is-invitation-mode textarea {
 }
 
 .wedding-invitation-app.mobile-pro-theme .choice-btn.active {
-  background: rgba(53, 35, 31, 0.08) !important;
+  background: #35231F !important;
   border-color: #35231F !important;
-  box-shadow: none !important;
+  box-shadow: 0 8px 20px rgba(53, 35, 31, 0.16) !important;
+}
+
+.wedding-invitation-app.mobile-pro-theme .choice-btn.active .choice-title {
+  color: #E5C890 !important;
+}
+
+.wedding-invitation-app.mobile-pro-theme .choice-btn.active .choice-sub {
+  color: #EDE3D5 !important;
 }
 
 .wedding-invitation-app.mobile-pro-theme .count-pill.active,
@@ -6000,14 +6053,27 @@ body.is-invitation-mode textarea {
 }
 
 .schedule-tab-btn .tab-icon,
-.venue-icon-wrapper .venue-icon,
-.choice-btn .choice-icon,
-.author-avatar-icon {
+.choice-btn .choice-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(197, 163, 106, 0.52);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.72);
   color: #604238;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.schedule-tab-btn.active .tab-icon {
+.schedule-tab-btn.active .tab-icon,
+.choice-btn.active .choice-icon {
+  background: rgba(197, 163, 106, 0.14);
+  border-color: rgba(223, 192, 136, 0.55);
   color: #DFC088;
+}
+
+.venue-icon-wrapper .venue-icon,
+.author-avatar-icon {
+  color: #604238;
 }
 
 .schedule-day-badge,
@@ -6243,7 +6309,7 @@ body,
 
   .hero-masthead-bar {
     margin-bottom: 34px;
-    padding-right: 76px;
+    padding-right: 196px;
   }
 
   .hero-editorial-grid {

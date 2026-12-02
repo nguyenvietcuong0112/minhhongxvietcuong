@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   MusicNoteIcon,
+  RefreshIcon,
   GiftBoxIcon,
   CalendarIcon,
   QuillIcon,
@@ -24,6 +25,9 @@ const FloatingActions = ({
   groom,
   bride,
   songTitle = 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
+  songShortTitle = 'Cưới Thôi',
+  hasPlaylist = false,
+  onNextTrack,
 }) => {
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
   const [activeGiftTab, setActiveGiftTab] = useState('groom'); // 'groom' or 'bride'
@@ -44,8 +48,21 @@ const FloatingActions = ({
 
   return (
     <>
-      {/* 1. Floating Music Button (Fixed Top-Right) */}
+      {/* 1. Floating Music Disc & Track Switcher (Fixed Top-Right) */}
       <div className="floating-music-module">
+        {hasPlaylist && onNextTrack && (
+          <button
+            type="button"
+            className="floating-track-btn"
+            onClick={onNextTrack}
+            title={`Đang phát: ${songTitle} — Chạm để đổi bài`}
+            aria-label="Đổi bài nhạc nền"
+          >
+            <span className="track-name-short">{songShortTitle}</span>
+            <RefreshIcon size={11} />
+          </button>
+        )}
+
         <button
           type="button"
           className={`floating-music-disc-btn ${audioPlaying ? 'is-playing' : 'is-paused'}`}

@@ -36,7 +36,7 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
               <span className="legend-icon"><BrideBlossomIcon size={18} /></span>
               <div className="legend-info">
                 <strong>Thứ Bảy, 26.12.2026 (18.11 ÂL)</strong>
-                <p>09:00 Lễ Ăn Hỏi • 16:30 Tiệc Cưới tại Tư gia Nhà Gái &amp; Nhà Trai</p>
+                <p>09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái &amp; Nhà Trai</p>
               </div>
             </div>
 
@@ -44,7 +44,7 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
               <span className="legend-icon"><GroomBowtieIcon size={18} /></span>
               <div className="legend-info">
                 <strong>Chủ Nhật, 27.12.2026 (19.11 ÂL)</strong>
-                <p>12:00 Đón Dâu • Đại Lễ Thành Hôn tại Tư gia Nhà Trai</p>
+                <p>Lễ Vu Quy Nhà Gái (12:00) • Đại Lễ Thành Hôn Nhà Trai</p>
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
                 <span className="legend-icon"><BrideBlossomIcon size={18} /></span>
                 <div className="legend-info">
                   <strong>Thứ Bảy, 26.12.2026 (18.11 ÂL)</strong>
-                  <p>09:00 Lễ Ăn Hỏi • 16:30 Tiệc Cưới tại Tư gia Nhà Gái &amp; Nhà Trai</p>
+                  <p>09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái &amp; Nhà Trai</p>
                 </div>
               </div>
 
@@ -124,7 +124,7 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
                 <span className="legend-icon"><GroomBowtieIcon size={18} /></span>
                 <div className="legend-info">
                   <strong>Chủ Nhật, 27.12.2026 (19.11 ÂL)</strong>
-                  <p>12:00 Đón Dâu • Đại Lễ Thành Hôn tại Tư gia Nhà Trai</p>
+                  <p>Lễ Vu Quy Nhà Gái (12:00) • Đại Lễ Thành Hôn Nhà Trai</p>
                 </div>
               </div>
             </div>

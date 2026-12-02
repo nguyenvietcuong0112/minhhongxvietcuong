@@ -1,5 +1,21 @@
 // Modern Wedding Configuration - Việt Cường & Minh Hồng
 import cuoiThoiMp3 from '../cuoithoi.mp3';
+import datAnhVeNhaMp3 from '../datanhvenha.mp3';
+
+export const WEDDING_PLAYLIST = [
+  {
+    id: 'cuoithoi',
+    title: 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
+    shortTitle: 'Cưới Thôi',
+    url: cuoiThoiMp3,
+  },
+  {
+    id: 'datanhvenha',
+    title: 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức',
+    shortTitle: 'Dắt Anh Về Nhà',
+    url: datAnhVeNhaMp3,
+  },
+];
 
 export const THEMES = {
   ivoryLotus: {
@@ -336,6 +352,7 @@ export const DEFAULT_INVITATION_DATA = {
   ],
   musicUrl: cuoiThoiMp3, // Bài hát: Cưới Thôi - Masew x Masiu x B Ray x TAP
   songTitle: 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
+  playlist: WEDDING_PLAYLIST,
   wishesScriptUrl: 'https://script.google.com/macros/s/AKfycbwsDDIkkKC1fGjG3CcgG9mjzIzpTZc1vxNW4jHV0ujO1AfLMQA2GKGJIZsCbgOsxO48DA/exec',
   dressCode: [
     { name: 'Trắng Tinh Khôi', color: '#FFFFFF', border: '#E2E8F0' },

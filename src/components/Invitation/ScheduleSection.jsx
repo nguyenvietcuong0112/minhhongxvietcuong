@@ -51,7 +51,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           <span className="line" />
         </div>
         <p className="section-desc">
-          Tiệc cưới 2 nhà cùng diễn ra lúc 16:30 Thứ Bảy (26.12) &amp; Đại Lễ Thành Hôn Chủ Nhật (27.12):
+          Tiệc Thứ 7 tại 2 gia đình (26.12) • Đại Lễ Thành Hôn Nhà Trai &amp; Lễ Vu Quy Nhà Gái vào Chủ Nhật (27.12):
         </p>
       </div>
 
@@ -62,10 +62,10 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           className={`schedule-tab-btn ${currentKey === 'trai' ? 'active' : ''}`}
           onClick={() => onTabChange('trai')}
         >
-          <span className="tab-icon"><GroomBowtieIcon size={20} /></span>
+          <span className="tab-icon"><GroomBowtieIcon size={19} /></span>
           <div className="tab-text-wrap">
-            <span className="tab-label">TIỆC NHÀ TRAI</span>
-            <span className="tab-date">Tiệc T7 26.12 (16:30) • Lễ CN 27.12</span>
+            <span className="tab-label">NHÀ TRAI</span>
+            <span className="tab-date">Tiệc Thứ 7 (26.12) • Đại Lễ CN (27.12)</span>
           </div>
           {currentKey === 'trai' && <span className="tab-active-dot" />}
         </button>
@@ -75,10 +75,10 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           className={`schedule-tab-btn ${currentKey === 'gai' ? 'active' : ''}`}
           onClick={() => onTabChange('gai')}
         >
-          <span className="tab-icon"><BrideBlossomIcon size={20} /></span>
+          <span className="tab-icon"><BrideBlossomIcon size={19} /></span>
           <div className="tab-text-wrap">
-            <span className="tab-label">TIỆC NHÀ GÁI</span>
-            <span className="tab-date">Tiệc T7 26.12 (16:30) • Vu Quy CN 27.12</span>
+            <span className="tab-label">NHÀ GÁI</span>
+            <span className="tab-date">Tiệc Thứ 7 (26.12) • Lễ Vu Quy CN (27.12)</span>
           </div>
           {currentKey === 'gai' && <span className="tab-active-dot" />}
         </button>

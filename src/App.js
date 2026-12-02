@@ -12,6 +12,14 @@ import WeddingInvitationView from './components/Invitation/WeddingInvitationView
  */
 function App() {
   const [audioPlaying, setAudioPlaying] = useState(false);
+  const [trackIdx, setTrackIdx] = useState(0);
+
+  const playlist = DEFAULT_INVITATION_DATA.playlist || [];
+  const activeTrack = playlist[trackIdx] || {
+    url: DEFAULT_INVITATION_DATA.musicUrl,
+    title: DEFAULT_INVITATION_DATA.songTitle,
+    shortTitle: 'Cưới Thôi',
+  };
 
   const handleToggleAudio = () => {
     const next = !audioPlaying;
@@ -27,6 +35,14 @@ function App() {
     setAudioPlaying(next);
   };
 
+  const handleNextTrack = () => {
+    if (playlist.length <= 1) return;
+    setTrackIdx((prev) => (prev + 1) % playlist.length);
+    if (!audioPlaying) {
+      setAudioPlaying(true);
+    }
+  };
+
   return (
     <div className="app-invitation-container">
       {/* Interactive Online Wedding Invitation */}
@@ -34,12 +50,17 @@ function App() {
         invitationData={DEFAULT_INVITATION_DATA}
         audioPlaying={audioPlaying}
         onToggleAudio={handleToggleAudio}
+        songTitle={activeTrack.title}
+        songShortTitle={activeTrack.shortTitle}
+        hasPlaylist={playlist.length > 1}
+        onNextTrack={handleNextTrack}
       />
 
-      {/* Background Wedding Music Player ("Cưới Thôi") */}
+      {/* Background Wedding Music Player Playlist ("Cưới Thôi" & "Dắt Anh Về Nhà") */}
       <AudioPlayer
         isPlaying={audioPlaying}
-        musicUrl={DEFAULT_INVITATION_DATA.musicUrl}
+        musicUrl={activeTrack.url}
+        onEnded={playlist.length > 1 ? handleNextTrack : undefined}
       />
     </div>
   );
