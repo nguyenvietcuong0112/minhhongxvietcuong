@@ -5535,6 +5535,41 @@ body.is-invitation-mode textarea {
   align-items: center;
   justify-content: center;
   width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.lightbox-swipe-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  will-change: transform;
+}
+
+.lightbox-swipe-track .lightbox-full-img {
+  max-height: 66vh;
+  max-width: 86vw;
+  object-fit: contain;
+  border-radius: 2px;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 767px) {
+  .lightbox-swipe-track .lightbox-full-img {
+    max-width: 92vw;
+    max-height: 62vh;
+  }
+
+  .lightbox-nav-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.5rem;
+    background: rgba(24, 14, 11, 0.45);
+    border-color: rgba(197, 163, 106, 0.45);
+  }
 }
 
 .wedding-invitation-app.mobile-pro-theme .lightbox-full-img {

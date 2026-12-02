@@ -13,16 +13,30 @@ import WeddingInvitationView from './components/Invitation/WeddingInvitationView
 function App() {
   const [audioPlaying, setAudioPlaying] = useState(false);
 
+  const handleToggleAudio = () => {
+    const next = !audioPlaying;
+    const audioEl = document.getElementById('wedding-bgm-audio');
+    if (audioEl) {
+      audioEl.volume = 0.7;
+      if (next) {
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.pause();
+      }
+    }
+    setAudioPlaying(next);
+  };
+
   return (
     <div className="app-invitation-container">
       {/* Interactive Online Wedding Invitation */}
       <WeddingInvitationView
         invitationData={DEFAULT_INVITATION_DATA}
         audioPlaying={audioPlaying}
-        onToggleAudio={() => setAudioPlaying((prev) => !prev)}
+        onToggleAudio={handleToggleAudio}
       />
 
-      {/* Background Wedding Music Player ("Dắt Anh Về Nhà") */}
+      {/* Background Wedding Music Player ("Cưới Thôi") */}
       <AudioPlayer
         isPlaying={audioPlaying}
         musicUrl={DEFAULT_INVITATION_DATA.musicUrl}

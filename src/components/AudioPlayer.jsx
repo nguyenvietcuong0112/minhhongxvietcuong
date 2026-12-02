@@ -34,24 +34,19 @@ const AudioPlayer = ({ isPlaying, musicUrl }) => {
     }
   }, [isPlaying, ytVideoId]);
 
-  // MP3 fallback if not YouTube URL
+  // Sync direct audio playback with isPlaying
   useEffect(() => {
-    if (ytVideoId || !musicUrl) return;
-    if (!audioRef.current) {
-      audioRef.current = new Audio(musicUrl);
-      audioRef.current.loop = true;
-      audioRef.current.volume = 0.7;
-    }
+    const audioEl = audioRef.current;
+    if (ytVideoId || !musicUrl || !audioEl) return;
+
+    audioEl.volume = 0.7;
     if (isPlaying) {
-      audioRef.current.play().catch(() => {});
-    } else {
-      audioRef.current.pause();
-    }
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
+      if (audioEl.paused) {
+        audioEl.play().catch(() => {});
       }
-    };
+    } else if (!audioEl.paused) {
+      audioEl.pause();
+    }
   }, [isPlaying, musicUrl, ytVideoId]);
 
   if (!musicUrl) return null;
@@ -69,12 +64,21 @@ const AudioPlayer = ({ isPlaying, musicUrl }) => {
         overflow: 'hidden',
       }}
     >
-      {ytVideoId && (
+      {ytVideoId ? (
         <iframe
           ref={iframeRef}
           src={`https://www.youtube.com/embed/${ytVideoId}?enablejsapi=1&autoplay=${isPlaying ? 1 : 0}&loop=1&playlist=${ytVideoId}&controls=0`}
           title="YouTube Wedding Music"
           allow="autoplay"
+        />
+      ) : (
+        <audio
+          id="wedding-bgm-audio"
+          ref={audioRef}
+          src={musicUrl}
+          preload="auto"
+          loop
+          playsInline
         />
       )}
     </div>

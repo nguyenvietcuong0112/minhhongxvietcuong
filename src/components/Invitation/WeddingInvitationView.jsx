@@ -173,7 +173,7 @@ const WeddingInvitationView = ({
           onScrollTo={scrollToSection}
           groom={invitationData.groom}
           bride={invitationData.bride}
-          songTitle={invitationData.songTitle || 'Dắt Anh Về Nhà'}
+          songTitle={invitationData.songTitle || 'Cưới Thôi - Masew x Masiu x B Ray x TAP'}
         />
       )}
 

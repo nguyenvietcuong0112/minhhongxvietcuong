@@ -1,13 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 
 /**
  * PhotoGallerySection: Curated Preview & Interactive Album Lightbox
- * - Shows a curated preview of 4 signature moments on the page (no long scroll)
- * - Clicking any photo or "Xem Chi Tiết Album" opens the full Lightbox with thumbnail strip & keyboard navigation
+ * - Shows a curated preview of 5 signature moments on the page (no long scroll)
+ * - Clicking any photo or "Xem Chi Tiết Album" opens the full Lightbox with swipe, keyboard arrows & thumbnail strip
  */
 const PhotoGallerySection = ({ gallery }) => {
   const [selectedIdx, setSelectedIdx] = useState(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const swipeRef = useRef({ startX: 0, startY: 0, startTime: 0, axis: null });
+  const dragOffsetRef = useRef(0);
+  const thumbsStripRef = useRef(null);
 
   const photos = gallery || [];
   const previewLimit = 5;
@@ -15,26 +21,90 @@ const PhotoGallerySection = ({ gallery }) => {
 
   const selectedPhoto = selectedIdx !== null ? photos[selectedIdx] : null;
 
-  const handlePrev = (e) => {
+  const handlePrev = useCallback((e) => {
     if (e) e.stopPropagation();
+    if (!photos.length) return;
     setSelectedIdx((prev) => (prev > 0 ? prev - 1 : photos.length - 1));
+  }, [photos.length]);
+
+  const handleNext = useCallback((e) => {
+    if (e) e.stopPropagation();
+    if (!photos.length) return;
+    setSelectedIdx((prev) => (prev < photos.length - 1 ? prev + 1 : 0));
+  }, [photos.length]);
+
+  const resetDrag = () => {
+    swipeRef.current.axis = null;
+    dragOffsetRef.current = 0;
+    setIsDragging(false);
+    setDragOffset(0);
   };
 
-  const handleNext = (e) => {
-    if (e) e.stopPropagation();
-    setSelectedIdx((prev) => (prev < photos.length - 1 ? prev + 1 : 0));
+  const handleTouchStart = (e) => {
+    if (e.touches.length !== 1) return;
+    const touch = e.touches[0];
+    swipeRef.current = {
+      startX: touch.clientX,
+      startY: touch.clientY,
+      startTime: Date.now(),
+      axis: null,
+    };
+    dragOffsetRef.current = 0;
+    setIsDragging(true);
+  };
+
+  const handleTouchMove = (e) => {
+    if (e.touches.length !== 1 || !isDragging) return;
+    const touch = e.touches[0];
+    const dx = touch.clientX - swipeRef.current.startX;
+    const dy = touch.clientY - swipeRef.current.startY;
+
+    if (!swipeRef.current.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      swipeRef.current.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+
+    if (swipeRef.current.axis === 'x') {
+      dragOffsetRef.current = dx;
+      setDragOffset(dx);
+    }
+  };
+
+  const handleTouchEnd = () => {
+    const dx = dragOffsetRef.current;
+    const elapsed = Date.now() - swipeRef.current.startTime;
+    const isSwipe =
+      swipeRef.current.axis === 'x' &&
+      (Math.abs(dx) > 42 || (Math.abs(dx) > 18 && elapsed < 260));
+
+    if (isSwipe) {
+      if (dx < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+    resetDrag();
   };
 
   useEffect(() => {
     if (selectedIdx === null) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedIdx(null);
-      if (e.key === 'ArrowLeft') setSelectedIdx((prev) => (prev > 0 ? prev - 1 : photos.length - 1));
-      if (e.key === 'ArrowRight') setSelectedIdx((prev) => (prev < photos.length - 1 ? prev + 1 : 0));
+      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === 'ArrowRight') handleNext();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedIdx, photos.length]);
+  }, [selectedIdx, handlePrev, handleNext]);
+
+  useEffect(() => {
+    if (selectedIdx === null || !thumbsStripRef.current) return;
+    const activeThumb = thumbsStripRef.current.children[selectedIdx];
+    if (activeThumb && activeThumb.scrollIntoView) {
+      activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [selectedIdx]);
 
   return (
     <section className="invitation-section gallery-section" id="gallery">
@@ -106,7 +176,16 @@ const PhotoGallerySection = ({ gallery }) => {
               ✕
             </button>
 
-            <div className="lightbox-stage">
+            <div
+              className="lightbox-stage"
+              onTouchStart={(e) => {
+                if (e.target.closest && e.target.closest('button')) return;
+                handleTouchStart(e);
+              }}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={resetDrag}
+            >
               <button
                 type="button"
                 className="lightbox-nav-btn prev"
@@ -117,12 +196,21 @@ const PhotoGallerySection = ({ gallery }) => {
                 ‹
               </button>
 
-              <img
-                key={selectedIdx}
-                src={selectedPhoto.url}
-                alt={selectedPhoto.title}
-                className="lightbox-full-img"
-              />
+              <div
+                className="lightbox-swipe-track"
+                style={{
+                  transform: dragOffset ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
+                  transition: isDragging ? 'none' : 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+              >
+                <img
+                  key={selectedIdx}
+                  src={selectedPhoto.url}
+                  alt={selectedPhoto.title}
+                  className="lightbox-full-img"
+                  draggable={false}
+                />
+              </div>
 
               <button
                 type="button"
@@ -146,7 +234,7 @@ const PhotoGallerySection = ({ gallery }) => {
             </div>
 
             {/* Scrollable Thumbnail Strip for Quick Jumping */}
-            <div className="lightbox-thumbs-strip" aria-label="Danh sách ảnh trong album">
+            <div ref={thumbsStripRef} className="lightbox-thumbs-strip" aria-label="Danh sách ảnh trong album">
               {photos.map((thumb, idx) => (
                 <button
                   key={thumb.id || idx}
