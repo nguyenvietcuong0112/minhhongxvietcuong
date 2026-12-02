@@ -136,20 +136,23 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
       {/* Dress Code Section */}
       {dressCode && dressCode.length > 0 && (
         <div className="dress-code-box" data-aos="fade-up" data-aos-delay="150">
-          <h4 className="dress-code-title">
-            <DressCodeIcon size={16} />
-            <span>GỢI Ý MÀU SẮC TRANG PHỤC (DRESS CODE)</span>
-          </h4>
-          <p className="dress-code-subtitle">Để có những bức ảnh kỷ niệm tuyệt đẹp và đồng điệu cùng concept đám cưới:</p>
+          <div className="dress-code-header">
+            <span className="dress-code-eyebrow">
+              <DressCodeIcon size={14} />
+              <span>DRESS CODE</span>
+            </span>
+            <h4 className="dress-code-title">Gợi Ý Màu Sắc Trang Phục</h4>
+            <p className="dress-code-subtitle">
+              Để có những bức ảnh kỷ niệm tuyệt đẹp và đồng điệu cùng concept đám cưới
+            </p>
+          </div>
           <div className="dress-palette-row">
             {dressCode.map((item, idx) => (
               <div key={idx} className="palette-item">
                 <span
                   className="palette-color-circle"
-                  style={{
-                    backgroundColor: item.color,
-                    border: `2px solid ${item.border || '#cbd5e1'}`,
-                  }}
+                  style={{ backgroundColor: item.color }}
+                  aria-hidden="true"
                 />
                 <span className="palette-color-name">{item.name}</span>
               </div>

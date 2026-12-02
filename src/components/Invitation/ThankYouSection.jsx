@@ -38,7 +38,11 @@ const ThankYouSection = ({ groomName = 'Việt Cường', brideName = 'Minh Hồ
 
         <div className="thankyou-signature">
           <p className="signature-intro">Trân trọng cảm ơn,</p>
-          <h3 className="signature-names">{groomName} & {brideName}</h3>
+          <h3 className="signature-names">
+            <span className="sig-person">{groomName}</span>
+            <span className="sig-amp">&amp;</span>
+            <span className="sig-person">{brideName}</span>
+          </h3>
           <p className="signature-date">26 • 27 Tháng 12, 2026</p>
         </div>
       </div>

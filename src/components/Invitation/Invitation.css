@@ -4235,25 +4235,105 @@ body.is-invitation-mode textarea {
   letter-spacing: 0.04em !important;
 }
 
-/* Dress Code Luxury Typography */
+/* Dress Code Quiet-Luxury Palette Grid */
+.wedding-invitation-app.mobile-pro-theme .dress-code-box {
+  max-width: 900px;
+  margin: 8px auto 0;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.dress-code-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.dress-code-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #8A6A38;
+}
+
 .wedding-invitation-app.mobile-pro-theme .dress-code-title {
+  display: block !important;
+  font-family: var(--font-heading) !important;
   color: #35231F !important;
-  font-size: 0.94rem !important;
-  letter-spacing: 0.08em !important;
-  font-weight: 700 !important;
+  font-size: clamp(1.32rem, 3.6vw, 1.68rem) !important;
+  letter-spacing: 0.005em !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
 }
 
 .wedding-invitation-app.mobile-pro-theme .dress-code-subtitle {
+  font-family: var(--font-serif-soft) !important;
+  font-style: italic !important;
   color: #604238 !important;
-  font-size: 0.94rem !important;
+  font-size: 0.98rem !important;
   line-height: 1.55 !important;
+  max-width: 440px;
+  margin: 2px auto 0 !important;
+}
+
+.wedding-invitation-app.mobile-pro-theme .dress-palette-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.wedding-invitation-app.mobile-pro-theme .palette-item {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(150, 116, 95, 0.18);
+  border-radius: 3px;
+  padding: 15px 10px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.wedding-invitation-app.mobile-pro-theme .palette-color-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(53, 35, 31, 0.12);
+  box-shadow: 0 0 0 3px #FAF7F2, 0 0 0 4px rgba(150, 116, 95, 0.22), 0 4px 10px rgba(53, 35, 31, 0.08);
 }
 
 .wedding-invitation-app.mobile-pro-theme .palette-color-name,
 .wedding-invitation-app.mobile-pro-theme .color-chip-name {
   color: #35231F !important;
+  font-family: var(--font-body) !important;
   font-weight: 600 !important;
-  font-size: 0.84rem !important;
+  font-size: 0.8rem !important;
+  line-height: 1.3;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .wedding-invitation-app.mobile-pro-theme .dress-palette-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 639px) {
+  .wedding-invitation-app.mobile-pro-theme .dress-code-box {
+    padding: 24px 16px;
+  }
 }
 
 .couple-arch-card.groom-card .arch-portrait-img {
@@ -4853,7 +4933,21 @@ body.is-invitation-mode textarea {
   font-family: 'Dancing Script', cursive;
   font-size: 2.4rem;
   color: #EDE3D5;
-  margin: 4px 0;
+  margin: 8px 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.signature-names .sig-amp {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.58em;
+  line-height: 0.95;
+  color: #DFC088;
 }
 
 .signature-date {
@@ -5317,6 +5411,13 @@ body.is-invitation-mode textarea {
 
   .signature-names {
     font-size: 3.1rem;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .signature-names .sig-amp {
+    font-size: 0.72em;
   }
 
   .floating-music-module {
@@ -5876,7 +5977,6 @@ body.is-invitation-mode textarea {
 
 .schedule-day-badge,
 .gift-card-badge,
-.dress-code-title,
 .form-card-title,
 .feed-title,
 .side-chip-btn,
@@ -5917,7 +6017,7 @@ body.is-invitation-mode textarea {
 
 .gift-card-badge .luxury-svg-icon,
 .modal-gift-icon .luxury-svg-icon,
-.dress-code-title .luxury-svg-icon,
+.dress-code-eyebrow .luxury-svg-icon,
 .success-icon .luxury-svg-icon {
   color: #8A6A38;
 }
@@ -6073,22 +6173,27 @@ body,
 
 .hero-mobile-names {
   font-family: var(--font-editorial);
-  font-size: clamp(2.15rem, 8.6vw, 2.75rem);
+  font-size: clamp(2.25rem, 8.8vw, 2.8rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
   color: #FAF4EC;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 2px;
+  margin-bottom: 12px;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
 .hero-mobile-names .mobile-amp {
   color: #DFC088;
-  font-size: 0.9em;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.56em;
+  line-height: 0.95;
+  margin: 1px 0 3px;
 }
 
 .hero-guest-mobile-only {
