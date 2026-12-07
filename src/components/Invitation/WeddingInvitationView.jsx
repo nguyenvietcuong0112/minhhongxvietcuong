@@ -13,31 +13,80 @@ import ThankYouSection from './ThankYouSection';
 import useScrollReveal from './useScrollReveal';
 import './Invitation.css';
 
-/**
- * Detects whether the invitation URL targets Nhà Trai, Nhà Gái, or unified both houses:
- * - Paths: /nhatrai, /nha-trai, /trai, /groom, /chu-re  -> 'trai'
- *          /nhagai,  /nha-gai,  /gai,  /bride, /co-dau  -> 'gai'
- * - Query fallback: ?nha=trai|gai or ?side=trai|gai
- * - Root (/): 'all'
- */
-const detectInvitationSide = () => {
-  if (typeof window === 'undefined') return 'all';
-  const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-  const lastSegment = rawPath.split('/').filter(Boolean).pop() || '';
+const TRAI_SLUGS = ['nhatrai', 'nha-trai', 'trai', 'groom', 'chu-re', 'chure'];
+const GAI_SLUGS = ['nhagai', 'nha-gai', 'gai', 'bride', 'co-dau', 'codau'];
+const GUEST_PREFIX_SLUGS = ['moi', 'guest', 'khach', 'to'];
 
-  if (['nhatrai', 'nha-trai', 'trai', 'groom', 'chu-re', 'chure'].includes(lastSegment)) {
-    return 'trai';
+const decodeSegmentSafe = (segment) => {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
   }
-  if (['nhagai', 'nha-gai', 'gai', 'bride', 'co-dau', 'codau'].includes(lastSegment)) {
-    return 'gai';
-  }
+};
+
+const formatGuestSegment = (raw) =>
+  raw
+    .replace(/[-_+]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Parses URL path & query string for side separation and personalized guest name:
+ * - /nhatrai/Anh-Nam, /nha-trai/Anh%20Nam -> sideMode: 'trai', guestName: 'Anh Nam'
+ * - /nhagai/Chi-Lan,  /nha-gai/Chi-Lan   -> sideMode: 'gai',  guestName: 'Chi Lan'
+ * - /moi/Anh-Nam or /Anh-Nam             -> sideMode: 'all',  guestName: 'Anh Nam'
+ * - Query fallback (?nha=trai|gai, ?to=...) remains supported
+ */
+const parseInvitationRoute = () => {
+  if (typeof window === 'undefined') return { sideMode: 'all', guestName: '' };
+
+  const segments = window.location.pathname
+    .split('/')
+    .filter(Boolean)
+    .map(decodeSegmentSafe);
 
   const params = new URLSearchParams(window.location.search);
-  const sideParam = (params.get('nha') || params.get('side') || '').toLowerCase();
-  if (['trai', 'nhatrai', 'nha-trai', 'groom'].includes(sideParam)) return 'trai';
-  if (['gai', 'nhagai', 'nha-gai', 'bride'].includes(sideParam)) return 'gai';
+  const queryGuest =
+    params.get('to') ||
+    params.get('guest') ||
+    params.get('k') ||
+    params.get('khach') ||
+    params.get('name') ||
+    '';
 
-  return 'all';
+  let sideMode = 'all';
+  let pathGuest = '';
+
+  if (segments.length > 0) {
+    const first = segments[0].toLowerCase();
+    if (TRAI_SLUGS.includes(first)) {
+      sideMode = 'trai';
+      const rest = segments.slice(1).filter((s) => !s.includes('.'));
+      if (rest.length > 0) pathGuest = formatGuestSegment(rest.join(' '));
+    } else if (GAI_SLUGS.includes(first)) {
+      sideMode = 'gai';
+      const rest = segments.slice(1).filter((s) => !s.includes('.'));
+      if (rest.length > 0) pathGuest = formatGuestSegment(rest.join(' '));
+    } else if (GUEST_PREFIX_SLUGS.includes(first)) {
+      const rest = segments.slice(1).filter((s) => !s.includes('.'));
+      if (rest.length > 0) pathGuest = formatGuestSegment(rest.join(' '));
+    } else if (!segments[0].includes('.')) {
+      const cleanParts = segments.filter((s) => !s.includes('.'));
+      if (cleanParts.length > 0) pathGuest = formatGuestSegment(cleanParts.join(' '));
+    }
+  }
+
+  if (sideMode === 'all') {
+    const sideParam = (params.get('nha') || params.get('side') || '').toLowerCase();
+    if (TRAI_SLUGS.includes(sideParam)) sideMode = 'trai';
+    else if (GAI_SLUGS.includes(sideParam)) sideMode = 'gai';
+  }
+
+  return {
+    sideMode,
+    guestName: (queryGuest || pathGuest).trim(),
+  };
 };
 
 /**
@@ -53,23 +102,10 @@ const WeddingInvitationView = ({
   hasPlaylist = false,
   onNextTrack,
 }) => {
-  const [sideMode] = useState(() => detectInvitationSide());
+  const [{ sideMode, guestName }] = useState(() => parseInvitationRoute());
 
   // Preselected schedule tab
   const [activeTab, setActiveTab] = useState(() => (sideMode === 'gai' ? 'gai' : 'trai'));
-
-  // Extract personalized guest name from URL: ?to=Anh+Nam or ?guest=Gia+dinh+Bac+Hung
-  const [guestName] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    return (
-      params.get('to') ||
-      params.get('guest') ||
-      params.get('k') ||
-      params.get('khach') ||
-      params.get('name') ||
-      ''
-    );
-  });
 
   // Detect mobile vs desktop view
   const [isMobile, setIsMobile] = useState(() => {
@@ -158,14 +194,14 @@ const WeddingInvitationView = ({
   };
 
   useEffect(() => {
-    if (sideMode === 'trai') {
-      document.title = 'Việt Cường & Minh Hồng — Thiệp Cưới Nhà Trai';
-    } else if (sideMode === 'gai') {
-      document.title = 'Minh Hồng & Việt Cường — Thiệp Cưới Nhà Gái';
-    } else {
-      document.title = 'Việt Cường & Minh Hồng — Wedding Invitation';
-    }
-  }, [sideMode]);
+    const baseTitle =
+      sideMode === 'trai'
+        ? 'Việt Cường & Minh Hồng — Thiệp Cưới Nhà Trai'
+        : sideMode === 'gai'
+        ? 'Minh Hồng & Việt Cường — Thiệp Cưới Nhà Gái'
+        : 'Việt Cường & Minh Hồng — Wedding Invitation';
+    document.title = guestName ? `Kính mời ${guestName} — ${baseTitle}` : baseTitle;
+  }, [sideMode, guestName]);
 
   const handleSelectDateFromCalendar = (key) => {
     if (sideMode === 'all') {
@@ -203,8 +239,8 @@ const WeddingInvitationView = ({
           onScrollTo={scrollToSection}
           groom={invitationData.groom}
           bride={invitationData.bride}
-          songTitle={songTitle || invitationData.songTitle || 'Cưới Thôi - Masew x Masiu x B Ray x TAP'}
-          songShortTitle={songShortTitle || 'Cưới Thôi'}
+          songTitle={songTitle || invitationData.songTitle || 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức'}
+          songShortTitle={songShortTitle || 'Dắt Anh Về Nhà'}
           hasPlaylist={hasPlaylist}
           onNextTrack={onNextTrack}
           defaultGiftTab={sideMode === 'gai' ? 'bride' : 'groom'}

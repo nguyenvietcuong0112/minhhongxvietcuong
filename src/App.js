@@ -18,7 +18,7 @@ function App() {
   const activeTrack = playlist[trackIdx] || {
     url: DEFAULT_INVITATION_DATA.musicUrl,
     title: DEFAULT_INVITATION_DATA.songTitle,
-    shortTitle: 'Cưới Thôi',
+    shortTitle: 'Dắt Anh Về Nhà',
   };
 
   const handleToggleAudio = () => {
@@ -56,7 +56,7 @@ function App() {
         onNextTrack={handleNextTrack}
       />
 
-      {/* Background Wedding Music Player Playlist ("Cưới Thôi" & "Dắt Anh Về Nhà") */}
+      {/* Background Wedding Music Player ("Dắt Anh Về Nhà") */}
       <AudioPlayer
         isPlaying={audioPlaying}
         musicUrl={activeTrack.url}

@@ -1,14 +1,7 @@
 // Modern Wedding Configuration - Việt Cường & Minh Hồng
-import cuoiThoiMp3 from '../cuoithoi.mp3';
 import datAnhVeNhaMp3 from '../datanhvenha.mp3';
 
 export const WEDDING_PLAYLIST = [
-  {
-    id: 'cuoithoi',
-    title: 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
-    shortTitle: 'Cưới Thôi',
-    url: cuoiThoiMp3,
-  },
   {
     id: 'datanhvenha',
     title: 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức',
@@ -119,8 +112,8 @@ export const DEFAULT_WEDDING_DATA = {
   dateSolar: '18.09.2026',
   dateLunar: '(08.08 Bính Ngọ)',
   theme: 'deepRose', // Mặc định nền Hồng Đậm theo yêu cầu
-  musicUrl: cuoiThoiMp3, // Nhạc nền: Cưới Thôi - Masew x Masiu x B Ray x TAP
-  songTitle: 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
+  musicUrl: datAnhVeNhaMp3, // Nhạc nền: Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức
+  songTitle: 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức',
   layoutMode: 'center', // 'center' (Chữ Lớn Toàn Cảnh Full) hoặc 'duo' (Kèm Ảnh)
   autoAlternate: false,
   slideDuration: 12, // 12 giây chuyển ngẫu nhiên mỗi cảnh / ảnh theo yêu cầu
@@ -351,8 +344,8 @@ export const DEFAULT_INVITATION_DATA = {
     { id: 19, url: process.env.PUBLIC_URL + '/photos/HUY01903.jpg', title: 'Cổ Phục Đôi Uyên Ương', category: 'Lễ Đường', caption: 'Chỉnh áo cho chàng trong niềm hạnh phúc rạng ngời' },
     { id: 20, url: process.env.PUBLIC_URL + '/photos/HUY01971.jpg', title: 'Sính Lễ Trầu Cau', category: 'Lễ Đường', caption: 'Cơi trầu têm cánh phượng gói trọn nghĩa tình trăm năm — 26 • 27.12.2026' }
   ],
-  musicUrl: cuoiThoiMp3, // Bài hát: Cưới Thôi - Masew x Masiu x B Ray x TAP
-  songTitle: 'Cưới Thôi - Masew x Masiu x B Ray x TAP',
+  musicUrl: datAnhVeNhaMp3, // Bài hát: Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức
+  songTitle: 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức',
   playlist: WEDDING_PLAYLIST,
   wishesScriptUrl: 'https://script.google.com/macros/s/AKfycbwsDDIkkKC1fGjG3CcgG9mjzIzpTZc1vxNW4jHV0ujO1AfLMQA2GKGJIZsCbgOsxO48DA/exec',
   dressCode: [
