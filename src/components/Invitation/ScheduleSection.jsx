@@ -33,10 +33,10 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all' })
       `Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi tại ${day.venueName}.`
     );
     const location = encodeURIComponent(day.venueAddress);
-    // 2026-12-26 (09:00-20:00 VN) or Tiệc Nhà Trai 26.12 16:30 -> Lễ Thành Hôn 27.12 15:00
+    // 2026-12-26 09:00 VN = 02:00Z -> end 27.12 15:00 VN = 08:00Z
     const dates = isDay1
       ? '20261226T020000Z/20261226T130000Z'
-      : '20261226T093000Z/20261227T080000Z';
+      : '20261226T020000Z/20261227T080000Z';
 
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}&dates=${dates}`;
   };
@@ -53,9 +53,9 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all' })
         </div>
         <p className="section-desc">
           {sideMode === 'trai'
-            ? 'Trân trọng kính mời quý khách tới dự Tiệc Thứ 7 (26.12) & Đại Lễ Thành Hôn Chủ Nhật (27.12) tại Tư Gia Nhà Trai:'
+            ? 'Trân trọng kính mời quý khách tới dự Lễ Ăn Hỏi (09:00 T7), Tiệc Thứ 7 (26.12) & Đại Lễ Thành Hôn Chủ Nhật (27.12) tại Tư Gia Nhà Trai:'
             : sideMode === 'gai'
-            ? 'Trân trọng kính mời quý khách tới dự Lễ Ăn Hỏi, Tiệc Thứ 7 (26.12) & Lễ Vu Quy Chủ Nhật (27.12) tại Tư Gia Nhà Gái:'
+            ? 'Trân trọng kính mời quý khách tới dự Lễ Ăn Hỏi (09:00 T7), Tiệc Thứ 7 (26.12) & Lễ Vu Quy Chủ Nhật (27.12) tại Tư Gia Nhà Gái:'
             : 'Tiệc Thứ 7 tại 2 gia đình (26.12) • Đại Lễ Thành Hôn Nhà Trai & Lễ Vu Quy Nhà Gái vào Chủ Nhật (27.12):'}
         </p>
       </div>

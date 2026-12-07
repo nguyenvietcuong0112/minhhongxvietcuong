@@ -280,10 +280,10 @@ export const DEFAULT_INVITATION_DATA = {
         { time: '13:15 (CN)', title: 'Đưa Dâu Về Nhà Trai & Thành Hôn', desc: 'Gia đình hai họ cùng đưa cô dâu sang Tư Gia Nhà Trai thực hiện nghi lễ Thành Hôn thiêng liêng trước bàn thờ Gia Tiên' }
       ]
     },
-    // Tiệc Cưới Nhà Trai (16:30 Thứ Bảy 26/12) & Đại Lễ Thành Hôn Đón Dâu (Chủ Nhật 27/12)
+    // Lễ Ăn Hỏi (09:00 T7), Tiệc Cưới Nhà Trai (16:30 Thứ Bảy 26/12) & Đại Lễ Thành Hôn Đón Dâu (Chủ Nhật 27/12)
     day2: {
       key: 'trai',
-      badge: 'TIỆC CƯỚI & LỄ THÀNH HÔN',
+      badge: 'LỄ ĂN HỎI, TIỆC CƯỚI & LỄ THÀNH HÔN',
       title: 'Tiệc Cưới & Đại Lễ Thành Hôn Nhà Trai',
       solarDate: '26 & 27.12.2026',
       lunarDate: '18 & 19.11 năm Bính Ngọ',
@@ -294,6 +294,7 @@ export const DEFAULT_INVITATION_DATA = {
       mapEmbedQuery: '21.136830,105.815208',
       mapUrl: 'https://maps.app.goo.gl/TK5p2BFqZta1AstXA',
       events: [
+        { time: '09:00 (T7)', title: 'Nhà Trai Xuất Phát Đi Lễ Ăn Hỏi (Thứ Bảy 26.12)', desc: 'Đoàn Nhà Trai khởi hành lúc 09:00 sáng mang tráp sính lễ sang Tư Gia Nhà Gái cử hành Lễ Ăn Hỏi & thắp hương Gia Tiên' },
         { time: '16:30 (T7)', title: 'Đón Khách & Tiệc Cưới Nhà Trai (Thứ Bảy 26.12)', desc: 'Kính mời họ hàng, bạn bè thân hữu đến chung vui dự Tiệc Cưới lúc 16:30 chiều Thứ Bảy (26.12) tại Tư Gia Nhà Trai' },
         { time: '12:00 (CN)', title: 'Nhà Trai Xuất Phát Đón Dâu (Chủ Nhật 27.12)', desc: 'Đoàn xe hoa khởi hành lúc 12:00 trưa Chủ Nhật sang Tư Gia Nhà Gái rước nàng dâu Lê Minh Hồng về dinh' },
         { time: '13:15 (CN)', title: 'Nghi Lễ Thành Hôn & Gia Tiên', desc: 'Ra mắt hai họ, cử hành nghi lễ Thành Hôn thiêng liêng trước bàn thờ Gia Tiên' },

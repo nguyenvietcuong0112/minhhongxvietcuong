@@ -21,7 +21,7 @@ const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all' }) => {
   const isBride = sideMode === 'gai';
 
   const satDesc = isGroom
-    ? '16:30 Tiệc Thứ 7 tại Tư gia Nhà Trai (Phúc Thịnh, Hà Nội)'
+    ? '09:00 Xuất phát Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Tư gia Nhà Trai'
     : isBride
     ? '09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Tư gia Nhà Gái'
     : '09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái & Nhà Trai';
