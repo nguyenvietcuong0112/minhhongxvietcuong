@@ -6,7 +6,7 @@ import { BrideBlossomIcon, GroomBowtieIcon } from './LuxuryIcons';
  * - Ngày 26/12/2026: Lễ Ăn Hỏi & Dự Tiệc tại Nhà Gái (18/11 Âm Lịch)
  * - Ngày 27/12/2026: Đại Lễ Thành Hôn & Tiệc Cưới tại Nhà Trai (19/11 Âm Lịch)
  */
-const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all' }) => {
+const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all', brideSession = '16h30' }) => {
   // Calendar structure for December 2026
   // Dec 1, 2026 is Tuesday. Monday (T2) is day index 0, Tuesday (T3) is day index 1...
   // Days of week: T2 (Mon), T3 (Tue), T4 (Wed), T5 (Thu), T6 (Fri), T7 (Sat), CN (Sun)
@@ -19,9 +19,12 @@ const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all' }) => {
   const calendarGrid = [...leadingBlanks, ...daysInMonth];
   const isGroom = sideMode === 'trai';
   const isBride = sideMode === 'gai';
+  const isBrideNoon = isBride && brideSession === '10h';
 
   const satDesc = isGroom
     ? '09:00 Xuất phát Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Tư gia Nhà Trai'
+    : isBrideNoon
+    ? '09:00 Lễ Ăn Hỏi • 10:00 Tiệc Trưa Thứ 7 (Đồng nghiệp & Bạn bè) tại Nhà Gái'
     : isBride
     ? '09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Tư gia Nhà Gái'
     : '09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái & Nhà Trai';

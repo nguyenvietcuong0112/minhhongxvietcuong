@@ -15,6 +15,7 @@ const CoverPreloadSection = ({
   isOpened,
   guestName = '',
   sideMode = 'all',
+  brideSession = '16h30',
 }) => {
   const [opening, setOpening] = useState(false);
 
@@ -131,6 +132,8 @@ const CoverPreloadSection = ({
               <p className="minimal-cover-place">
                 {sideMode === 'trai'
                   ? 'Tư Gia Nhà Trai • Phúc Thịnh, Hà Nội'
+                  : sideMode === 'gai' && brideSession === '10h'
+                  ? '10:00 Trưa Thứ Bảy • Tư Gia Nhà Gái, Hà Nội'
                   : sideMode === 'gai'
                   ? 'Tư Gia Nhà Gái • Thiên Lộc, Hà Nội'
                   : 'Tư Gia Nhà Gái & Nhà Trai • Hà Nội'}

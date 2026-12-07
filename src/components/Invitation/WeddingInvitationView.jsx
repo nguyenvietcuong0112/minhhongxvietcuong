@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import CoverPreloadSection from './CoverPreloadSection';
 import FloatingActions from './FloatingActions';
 import CoupleIntroSection from './CoupleIntroSection';
@@ -14,6 +14,7 @@ import useScrollReveal from './useScrollReveal';
 import './Invitation.css';
 
 const TRAI_SLUGS = ['nhatrai', 'nha-trai', 'trai', 'groom', 'chu-re', 'chure'];
+const GAI_NOON_SLUGS = ['nhagai10h', 'nha-gai-10h', 'nhagai-10h', 'nhagaitrua', 'nha-gai-trua', 'nhagai-trua', 'gai10h', 'gaitrua'];
 const GAI_SLUGS = ['nhagai', 'nha-gai', 'gai', 'bride', 'co-dau', 'codau'];
 const GUEST_PREFIX_SLUGS = ['moi', 'guest', 'khach', 'to'];
 
@@ -32,14 +33,17 @@ const formatGuestSegment = (raw) =>
     .trim();
 
 /**
- * Parses URL path & query string for side separation and personalized guest name:
- * - /nhatrai/Anh-Nam, /nha-trai/Anh%20Nam -> sideMode: 'trai', guestName: 'Anh Nam'
- * - /nhagai/Chi-Lan,  /nha-gai/Chi-Lan   -> sideMode: 'gai',  guestName: 'Chi Lan'
- * - /moi/Anh-Nam or /Anh-Nam             -> sideMode: 'all',  guestName: 'Anh Nam'
- * - Query fallback (?nha=trai|gai, ?to=...) remains supported
+ * Parses URL path & query string for side separation, 10h noon session, and guest name:
+ * - /nhatrai/Anh-Nam      -> sideMode: 'trai', brideSession: '16h30', guestName: 'Anh Nam'
+ * - /nhagai/Chi-Lan       -> sideMode: 'gai',  brideSession: '16h30', guestName: 'Chi Lan'
+ * - /nhagai10h/Anh-Minh   -> sideMode: 'gai',  brideSession: '10h',   guestName: 'Anh Minh'
+ * - /nhagai/10h/Anh-Minh  -> sideMode: 'gai',  brideSession: '10h',   guestName: 'Anh Minh'
+ * - /moi/Anh-Nam or /Anh-Nam -> sideMode: 'all', guestName: 'Anh Nam'
  */
 const parseInvitationRoute = () => {
-  if (typeof window === 'undefined') return { sideMode: 'all', guestName: '' };
+  if (typeof window === 'undefined') {
+    return { sideMode: 'all', brideSession: '16h30', guestName: '' };
+  }
 
   const segments = window.location.pathname
     .split('/')
@@ -56,6 +60,7 @@ const parseInvitationRoute = () => {
     '';
 
   let sideMode = 'all';
+  let brideSession = '16h30';
   let pathGuest = '';
 
   if (segments.length > 0) {
@@ -64,9 +69,18 @@ const parseInvitationRoute = () => {
       sideMode = 'trai';
       const rest = segments.slice(1).filter((s) => !s.includes('.'));
       if (rest.length > 0) pathGuest = formatGuestSegment(rest.join(' '));
+    } else if (GAI_NOON_SLUGS.includes(first)) {
+      sideMode = 'gai';
+      brideSession = '10h';
+      const rest = segments.slice(1).filter((s) => !s.includes('.'));
+      if (rest.length > 0) pathGuest = formatGuestSegment(rest.join(' '));
     } else if (GAI_SLUGS.includes(first)) {
       sideMode = 'gai';
-      const rest = segments.slice(1).filter((s) => !s.includes('.'));
+      let rest = segments.slice(1).filter((s) => !s.includes('.'));
+      if (rest.length > 0 && ['10h', 'trua', 'noon'].includes(rest[0].toLowerCase())) {
+        brideSession = '10h';
+        rest = rest.slice(1);
+      }
       if (rest.length > 0) pathGuest = formatGuestSegment(rest.join(' '));
     } else if (GUEST_PREFIX_SLUGS.includes(first)) {
       const rest = segments.slice(1).filter((s) => !s.includes('.'));
@@ -80,11 +94,20 @@ const parseInvitationRoute = () => {
   if (sideMode === 'all') {
     const sideParam = (params.get('nha') || params.get('side') || '').toLowerCase();
     if (TRAI_SLUGS.includes(sideParam)) sideMode = 'trai';
-    else if (GAI_SLUGS.includes(sideParam)) sideMode = 'gai';
+    else if (GAI_NOON_SLUGS.includes(sideParam)) {
+      sideMode = 'gai';
+      brideSession = '10h';
+    } else if (GAI_SLUGS.includes(sideParam)) sideMode = 'gai';
+  }
+
+  const caParam = (params.get('ca') || params.get('session') || '').toLowerCase();
+  if (sideMode === 'gai' && ['10h', 'trua', 'noon'].includes(caParam)) {
+    brideSession = '10h';
   }
 
   return {
     sideMode,
+    brideSession,
     guestName: (queryGuest || pathGuest).trim(),
   };
 };
@@ -102,7 +125,47 @@ const WeddingInvitationView = ({
   hasPlaylist = false,
   onNextTrack,
 }) => {
-  const [{ sideMode, guestName }] = useState(() => parseInvitationRoute());
+  const [{ sideMode, brideSession, guestName }] = useState(() => parseInvitationRoute());
+  const isBrideNoon = sideMode === 'gai' && brideSession === '10h';
+
+  const effectiveInvitationData = useMemo(() => {
+    if (!isBrideNoon || !invitationData?.schedule?.day1) return invitationData;
+    const origDay1 = invitationData.schedule.day1;
+    return {
+      ...invitationData,
+      schedule: {
+        ...invitationData.schedule,
+        day1: {
+          ...origDay1,
+          badge: 'TIỆC TRƯA THÂN MẬT & LỄ VU QUY',
+          title: 'Tiệc Trưa Mừng Hỷ & Lễ Vu Quy Nhà Gái',
+          targetDate: '2026-12-26T10:00:00+07:00',
+          events: [
+            {
+              time: '09:00 (T7)',
+              title: 'Nhà Trai Xuất Phát & Lễ Ăn Hỏi (Thứ Bảy 26.12)',
+              desc: 'Đoàn Nhà Trai khởi hành lúc 09:00 sáng mang tráp sính lễ sang Tư Gia Nhà Gái làm Lễ Ăn Hỏi & thắp hương Gia Tiên',
+            },
+            {
+              time: '10:00 (T7)',
+              title: 'Đón Khách & Tiệc Trưa Thân Mật (Thứ Bảy 26.12)',
+              desc: 'Kính mời anh chị em đồng nghiệp và bạn bè thân hữu đến chung vui, nâng ly dự Tiệc Trưa lúc 10:00 Thứ Bảy (26.12) tại Tư Gia Nhà Gái',
+            },
+            {
+              time: '12:00 (CN)',
+              title: 'Lễ Vu Quy & Đón Dâu (Chủ Nhật 27.12)',
+              desc: 'Đoàn xe hoa Nhà Trai sang Tư Gia Nhà Gái lúc 12:00 trưa Chủ Nhật cử hành Lễ Vu Quy và rước cô dâu Lê Minh Hồng về dinh',
+            },
+            {
+              time: '13:15 (CN)',
+              title: 'Đưa Dâu Về Nhà Trai & Thành Hôn',
+              desc: 'Gia đình hai họ cùng đưa cô dâu sang Tư Gia Nhà Trai thực hiện nghi lễ Thành Hôn thiêng liêng trước bàn thờ Gia Tiên',
+            },
+          ],
+        },
+      },
+    };
+  }, [invitationData, isBrideNoon]);
 
   // Preselected schedule tab
   const [activeTab, setActiveTab] = useState(() => (sideMode === 'gai' ? 'gai' : 'trai'));
@@ -222,12 +285,13 @@ const WeddingInvitationView = ({
       {/* 1. Fullscreen Royal Song Phụng Preload Cover Screen */}
       {!isOpened && (
         <CoverPreloadSection
-          data={invitationData}
+          data={effectiveInvitationData}
           onStartOpening={handleStartOpening}
           onOpen={handleOpenInvitation}
           isOpened={isOpened}
           guestName={guestName}
           sideMode={sideMode}
+          brideSession={brideSession}
         />
       )}
 
@@ -237,10 +301,10 @@ const WeddingInvitationView = ({
           audioPlaying={audioPlaying}
           onToggleAudio={onToggleAudio}
           onScrollTo={scrollToSection}
-          groom={invitationData.groom}
-          bride={invitationData.bride}
-          songTitle={songTitle || invitationData.songTitle || 'Dắt Anh Về Nhà - ICM x Thoại Nghi x Trung Đức'}
-          songShortTitle={songShortTitle || 'Dắt Anh Về Nhà'}
+          groom={effectiveInvitationData.groom}
+          bride={effectiveInvitationData.bride}
+          songTitle={songTitle || effectiveInvitationData.songTitle || 'Cưới Thôi - Masew x Masiu x B Ray x TAP'}
+          songShortTitle={songShortTitle || 'Cưới Thôi'}
           hasPlaylist={hasPlaylist}
           onNextTrack={onNextTrack}
           defaultGiftTab={sideMode === 'gai' ? 'bride' : 'groom'}
@@ -262,6 +326,8 @@ const WeddingInvitationView = ({
             <span className="masthead-ceremony">
               {sideMode === 'trai'
                 ? 'TIỆC CƯỚI & ĐẠI LỄ THÀNH HÔN'
+                : isBrideNoon
+                ? 'TIỆC TRƯA MỪNG HỶ • NHÀ GÁI (10:00 T7)'
                 : sideMode === 'gai'
                 ? 'LỄ ĂN HỎI, TIỆC CƯỚI & LỄ VU QUY'
                 : 'LỄ THÀNH HÔN & LỄ VU QUY'}
@@ -368,8 +434,8 @@ const WeddingInvitationView = ({
         <CountdownBannerSection
           targetDate={
             sideMode === 'trai'
-              ? invitationData.schedule?.day2?.targetDate || '2026-12-26T16:30:00+07:00'
-              : invitationData.schedule?.day1?.targetDate || '2026-12-26T16:30:00+07:00'
+              ? effectiveInvitationData.schedule?.day2?.targetDate || '2026-12-26T16:30:00+07:00'
+              : effectiveInvitationData.schedule?.day1?.targetDate || '2026-12-26T16:30:00+07:00'
           }
         />
 
@@ -377,26 +443,29 @@ const WeddingInvitationView = ({
         <SaveTheDateCalendar
           onSelectDate={handleSelectDateFromCalendar}
           sideMode={sideMode}
+          brideSession={brideSession}
         />
 
         {/* Section 4: Schedule, Wedding Timeline & Google Maps (#schedule / #invitation) */}
         <ScheduleSection
-          schedule={invitationData.schedule}
+          schedule={effectiveInvitationData.schedule}
           activeTab={activeTab}
           onTabChange={setActiveTab}
           sideMode={sideMode}
+          brideSession={brideSession}
         />
 
         {/* Section 5: Photo Album "Khoảnh Khắc Đáng Nhớ" (20 Photos with Staggered Collage & Lightbox) (#gallery) */}
         <PhotoGallerySection
-          gallery={invitationData.gallery}
+          gallery={effectiveInvitationData.gallery}
         />
 
         {/* Section 7: RSVP Attendance Confirmation Form (#rsvp / #wish) */}
         <RsvpSection
-          scriptUrl={invitationData.wishesScriptUrl}
+          scriptUrl={effectiveInvitationData.wishesScriptUrl}
           defaultGuestName={guestName}
           defaultSide={sideMode === 'gai' ? 'gai' : 'trai'}
+          brideSession={brideSession}
         />
 
         {/* Section 8: Live Wishes Guestbook Stream (#wishes / #wish) */}

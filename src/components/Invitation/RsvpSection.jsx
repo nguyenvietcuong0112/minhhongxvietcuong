@@ -13,7 +13,7 @@ import {
  * RsvpSection: Xác nhận tham dự đám cưới (RSVP)
  * Gửi thông tin trực tiếp về Google Sheets qua Apps Script Web App
  */
-const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' }) => {
+const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai', brideSession = '16h30' }) => {
   const [name, setName] = useState(defaultGuestName);
   const [phone, setPhone] = useState('');
   const [attendance, setAttendance] = useState(defaultSide || 'trai'); // 'trai', 'gai', 'both', 'decline'
@@ -22,6 +22,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' })
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const isBrideNoon = brideSession === '10h';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,7 +35,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' })
       type: 'rsvp',
       name: trimmedName,
       phone: phone.trim() || 'Chưa cung cấp',
-      attendance: attendance,
+      attendance: isBrideNoon && attendance === 'gai' ? 'gai-10h' : attendance,
       guestsCount: guestsCount,
       note: note.trim() || 'Không có ghi chú',
       submittedAt: new Date().toLocaleString('vi-VN'),
@@ -101,7 +102,18 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' })
               </p>
               <div className="success-details">
                 <p>
-                  Sự kiện: <strong>{attendance === 'both' ? 'Cả 2 ngày (26 & 27/12)' : attendance === 'trai' ? 'Đại Lễ Nhà Trai (27/12)' : attendance === 'gai' ? 'Lễ Ăn Hỏi Nhà Gái (26/12)' : 'Gửi lời chúc mừng từ xa'}</strong>
+                  Sự kiện:{' '}
+                  <strong>
+                    {attendance === 'both'
+                      ? 'Cả 2 ngày (26 & 27/12)'
+                      : attendance === 'trai'
+                      ? 'Tiệc Thứ 7 & Đại Lễ Nhà Trai (26 - 27/12)'
+                      : attendance === 'gai'
+                      ? isBrideNoon
+                        ? 'Tiệc Trưa 10:00 Thứ 7 Nhà Gái (26/12)'
+                        : 'Tiệc Thứ 7 & Lễ Vu Quy Nhà Gái (26 - 27/12)'
+                      : 'Gửi lời chúc mừng từ xa'}
+                  </strong>
                 </p>
                 {attendance !== 'decline' && (
                   <p>Số lượng: <strong>{guestsCount === '1' ? '1 người' : guestsCount === '2' ? '2 người' : 'Gia đình (3-4 người)'}</strong></p>
@@ -172,7 +184,11 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' })
                     <span className="choice-icon"><BrideBlossomIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Nhà Gái</span>
-                      <span className="choice-sub">Tiệc Thứ 7 (26.12 - 16:30) • Lễ Vu Quy CN (27.12)</span>
+                      <span className="choice-sub">
+                        {isBrideNoon
+                          ? 'Tiệc Trưa Thứ 7 (26.12 - 10:00) • Lễ Vu Quy CN (27.12)'
+                          : 'Tiệc Thứ 7 (26.12 - 16:30) • Lễ Vu Quy CN (27.12)'}
+                      </span>
                     </div>
                   </button>
 
@@ -184,7 +200,11 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' })
                     <span className="choice-icon"><DoubleHeartsIcon size={20} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Cả Hai Ngày</span>
-                      <span className="choice-sub">Tiệc Thứ 7 (26.12) &amp; Đại Lễ / Vu Quy CN (27.12)</span>
+                      <span className="choice-sub">
+                        {isBrideNoon
+                          ? 'Tiệc Trưa T7 (26.12 - 10:00) & Đại Lễ / Vu Quy CN (27.12)'
+                          : 'Tiệc Thứ 7 (26.12) & Đại Lễ / Vu Quy CN (27.12)'}
+                      </span>
                     </div>
                   </button>
 

@@ -16,26 +16,31 @@ import {
  * - Ngày 26/12/2026: LỄ ĂN HỎI & TIỆC MỪNG TẠI NHÀ GÁI (18.11 Âm Lịch)
  * - Ngày 27/12/2026: ĐẠI LỄ THÀNH HÔN & TIỆC CƯỚI TẠI NHÀ TRAI (19.11 Âm Lịch)
  */
-const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all' }) => {
+const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all', brideSession = '16h30' }) => {
   const isSingleSide = sideMode === 'trai' || sideMode === 'gai';
   const currentKey = isSingleSide ? sideMode : (activeTab || 'trai');
   const activeDay = currentKey === 'gai' ? schedule.day1 : schedule.day2;
+  const isBrideNoon = currentKey === 'gai' && brideSession === '10h';
 
   // Generate Google Calendar Link
   const getGoogleCalendarUrl = (day) => {
     const isDay1 = day.key === 'gai';
     const title = encodeURIComponent(
       isDay1
-        ? 'Lễ Ăn Hỏi & Dự Tiệc - Việt Cường & Minh Hồng'
+        ? isBrideNoon
+          ? 'Tiệc Trưa Nhà Gái (10:00) & Lễ Vu Quy - Việt Cường & Minh Hồng'
+          : 'Lễ Ăn Hỏi & Dự Tiệc - Việt Cường & Minh Hồng'
         : 'Đại Lễ Thành Hôn & Tiệc Cưới - Việt Cường & Minh Hồng'
     );
     const details = encodeURIComponent(
       `Trân trọng kính mời quý khách đến chung vui cùng gia đình chúng tôi tại ${day.venueName}.`
     );
     const location = encodeURIComponent(day.venueAddress);
-    // 2026-12-26 09:00 VN = 02:00Z -> end 27.12 15:00 VN = 08:00Z
+    // 2026-12-26 10:00 VN = 03:00Z -> 13:30 VN = 06:30Z
     const dates = isDay1
-      ? '20261226T020000Z/20261226T130000Z'
+      ? isBrideNoon
+        ? '20261226T030000Z/20261226T063000Z'
+        : '20261226T020000Z/20261226T130000Z'
       : '20261226T020000Z/20261227T080000Z';
 
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&details=${details}&location=${location}&dates=${dates}`;
@@ -54,6 +59,8 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all' })
         <p className="section-desc">
           {sideMode === 'trai'
             ? 'Trân trọng kính mời quý khách tới dự Lễ Ăn Hỏi (09:00 T7), Tiệc Thứ 7 (26.12) & Đại Lễ Thành Hôn Chủ Nhật (27.12) tại Tư Gia Nhà Trai:'
+            : sideMode === 'gai' && isBrideNoon
+            ? 'Trân trọng kính mời quý đồng nghiệp & bạn bè tới dự Tiệc Trưa Thân Mật lúc 10:00 Thứ Bảy (26.12) & Lễ Vu Quy Chủ Nhật (27.12) tại Tư Gia Nhà Gái:'
             : sideMode === 'gai'
             ? 'Trân trọng kính mời quý khách tới dự Lễ Ăn Hỏi (09:00 T7), Tiệc Thứ 7 (26.12) & Lễ Vu Quy Chủ Nhật (27.12) tại Tư Gia Nhà Gái:'
             : 'Tiệc Thứ 7 tại 2 gia đình (26.12) • Đại Lễ Thành Hôn Nhà Trai & Lễ Vu Quy Nhà Gái vào Chủ Nhật (27.12):'}
