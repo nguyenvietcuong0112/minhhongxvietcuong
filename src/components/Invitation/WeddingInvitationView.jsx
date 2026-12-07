@@ -14,19 +14,35 @@ import useScrollReveal from './useScrollReveal';
 import './Invitation.css';
 
 /**
+ * Detects whether the invitation URL targets Nhà Trai, Nhà Gái, or unified both houses:
+ * - Paths: /nhatrai, /nha-trai, /trai, /groom, /chu-re  -> 'trai'
+ *          /nhagai,  /nha-gai,  /gai,  /bride, /co-dau  -> 'gai'
+ * - Query fallback: ?nha=trai|gai or ?side=trai|gai
+ * - Root (/): 'all'
+ */
+const detectInvitationSide = () => {
+  if (typeof window === 'undefined') return 'all';
+  const rawPath = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const lastSegment = rawPath.split('/').filter(Boolean).pop() || '';
+
+  if (['nhatrai', 'nha-trai', 'trai', 'groom', 'chu-re', 'chure'].includes(lastSegment)) {
+    return 'trai';
+  }
+  if (['nhagai', 'nha-gai', 'gai', 'bride', 'co-dau', 'codau'].includes(lastSegment)) {
+    return 'gai';
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const sideParam = (params.get('nha') || params.get('side') || '').toLowerCase();
+  if (['trai', 'nhatrai', 'nha-trai', 'groom'].includes(sideParam)) return 'trai';
+  if (['gai', 'nhagai', 'nha-gai', 'bride'].includes(sideParam)) return 'gai';
+
+  return 'all';
+};
+
+/**
  * WeddingInvitationView:
  * Online Wedding Invitation Suite for Việt Cường & Minh Hồng
- * Styled after baoquyenwedding.net with:
- * - Arched-pill cover screen with Ken Burns background photo, botanical branches,
- *   double gold ring, calligraphy "Save The Date", and bouncing open button.
- * - Floating spinning music disc (top right) & floating bouncing gift button (bottom right) with modal.
- * - Arched Groom & Bride cards (#about).
- * - Rounded-arch countdown banner with pulsing heart (#countdown).
- * - 2-Day schedule with interactive Google Maps and wedding timeline (#invitation).
- * - 15-photo pre-wedding gallery with filters & Lightbox (#album).
- * - RSVP form & Live Wishes Guestbook with Google Sheets backend (#wish).
- * - Romantic Thank You closing section (#thankyou).
- * - Mobile-first layout (max-w-[480px]) and silky AOS scroll animations.
  */
 const WeddingInvitationView = ({
   invitationData,
@@ -37,13 +53,10 @@ const WeddingInvitationView = ({
   hasPlaylist = false,
   onNextTrack,
 }) => {
-  // Check URL params for preselected tab: ?nha=trai or ?nha=gai
-  const [activeTab, setActiveTab] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-    const side = params.get('nha') || params.get('side');
-    if (side === 'gai' || side === 'nhagai' || side === 'bride') return 'gai';
-    return 'trai';
-  });
+  const [sideMode] = useState(() => detectInvitationSide());
+
+  // Preselected schedule tab
+  const [activeTab, setActiveTab] = useState(() => (sideMode === 'gai' ? 'gai' : 'trai'));
 
   // Extract personalized guest name from URL: ?to=Anh+Nam or ?guest=Gia+dinh+Bac+Hung
   const [guestName] = useState(() => {
@@ -144,8 +157,20 @@ const WeddingInvitationView = ({
     }
   };
 
+  useEffect(() => {
+    if (sideMode === 'trai') {
+      document.title = 'Việt Cường & Minh Hồng — Thiệp Cưới Nhà Trai';
+    } else if (sideMode === 'gai') {
+      document.title = 'Minh Hồng & Việt Cường — Thiệp Cưới Nhà Gái';
+    } else {
+      document.title = 'Việt Cường & Minh Hồng — Wedding Invitation';
+    }
+  }, [sideMode]);
+
   const handleSelectDateFromCalendar = (key) => {
-    setActiveTab(key);
+    if (sideMode === 'all') {
+      setActiveTab(key);
+    }
     scrollToSection('schedule');
   };
 
@@ -166,6 +191,7 @@ const WeddingInvitationView = ({
           onOpen={handleOpenInvitation}
           isOpened={isOpened}
           guestName={guestName}
+          sideMode={sideMode}
         />
       )}
 
@@ -181,6 +207,7 @@ const WeddingInvitationView = ({
           songShortTitle={songShortTitle || 'Cưới Thôi'}
           hasPlaylist={hasPlaylist}
           onNextTrack={onNextTrack}
+          defaultGiftTab={sideMode === 'gai' ? 'bride' : 'groom'}
         />
       )}
 
@@ -196,13 +223,25 @@ const WeddingInvitationView = ({
           <div className="hero-masthead-bar">
             <span className="masthead-kicker">THE WEDDING OF</span>
             <span className="masthead-divider" aria-hidden="true" />
-            <span className="masthead-ceremony">LỄ THÀNH HÔN &amp; LỄ VU QUY</span>
+            <span className="masthead-ceremony">
+              {sideMode === 'trai'
+                ? 'TIỆC CƯỚI & ĐẠI LỄ THÀNH HÔN'
+                : sideMode === 'gai'
+                ? 'LỄ ĂN HỎI, TIỆC CƯỚI & LỄ VU QUY'
+                : 'LỄ THÀNH HÔN & LỄ VU QUY'}
+            </span>
           </div>
 
           <div className="hero-editorial-grid">
             {/* Editorial Typography Column (Desktop Left / Mobile Caption Integrated) */}
             <div className="hero-editorial-copy">
-              <p className="hero-overline-label">SAVE THE DATE • HÀ NỘI</p>
+              <p className="hero-overline-label">
+                {sideMode === 'trai'
+                  ? 'THIỆP MỜI NHÀ TRAI • HÀ NỘI'
+                  : sideMode === 'gai'
+                  ? 'THIỆP MỜI NHÀ GÁI • HÀ NỘI'
+                  : 'SAVE THE DATE • HÀ NỘI'}
+              </p>
 
               <h1 className="hero-couple-display">
                 <span className="hero-name-primary">{invitationData.groom?.shortName || 'Việt Cường'}</span>
@@ -286,23 +325,30 @@ const WeddingInvitationView = ({
         <CoupleIntroSection
           groom={invitationData.groom}
           bride={invitationData.bride}
+          sideMode={sideMode}
         />
 
         {/* Section 2: Countdown Banner with Rounded Arch & Pulsing Heart (#countdown) */}
         <CountdownBannerSection
-          targetDate={invitationData.schedule?.day1?.targetDate || '2026-12-26T09:00:00+07:00'}
+          targetDate={
+            sideMode === 'trai'
+              ? invitationData.schedule?.day2?.targetDate || '2026-12-26T16:30:00+07:00'
+              : invitationData.schedule?.day1?.targetDate || '2026-12-26T16:30:00+07:00'
+          }
         />
 
         {/* Section 3: Save The Date Calendar (December 2026 with Days 26 & 27 Highlighted) */}
         <SaveTheDateCalendar
           onSelectDate={handleSelectDateFromCalendar}
+          sideMode={sideMode}
         />
 
-        {/* Section 4: 2-Day Schedule, Wedding Timeline & Google Maps (#schedule / #invitation) */}
+        {/* Section 4: Schedule, Wedding Timeline & Google Maps (#schedule / #invitation) */}
         <ScheduleSection
           schedule={invitationData.schedule}
           activeTab={activeTab}
           onTabChange={setActiveTab}
+          sideMode={sideMode}
         />
 
         {/* Section 5: Photo Album "Khoảnh Khắc Đáng Nhớ" (20 Photos with Staggered Collage & Lightbox) (#gallery) */}
@@ -314,11 +360,14 @@ const WeddingInvitationView = ({
         <RsvpSection
           scriptUrl={invitationData.wishesScriptUrl}
           defaultGuestName={guestName}
+          defaultSide={sideMode === 'gai' ? 'gai' : 'trai'}
         />
 
         {/* Section 8: Live Wishes Guestbook Stream (#wishes / #wish) */}
         <WishesGuestbookSection
           scriptUrl={invitationData.wishesScriptUrl}
+          defaultSide={sideMode === 'trai' ? 'trai' : sideMode === 'gai' ? 'gai' : 'chung'}
+          defaultGuestName={guestName}
         />
 
         {/* Section 9: Gift Box & Dress Code Palette (#gift) */}
@@ -326,6 +375,7 @@ const WeddingInvitationView = ({
           groom={invitationData.groom}
           bride={invitationData.bride}
           dressCode={invitationData.dressCode}
+          sideMode={sideMode}
         />
 
         {/* Section 10: Thank You Closing (#thankyou) */}

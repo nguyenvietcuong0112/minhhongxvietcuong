@@ -13,10 +13,10 @@ import {
  * RsvpSection: Xác nhận tham dự đám cưới (RSVP)
  * Gửi thông tin trực tiếp về Google Sheets qua Apps Script Web App
  */
-const RsvpSection = ({ scriptUrl, defaultGuestName = '' }) => {
+const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai' }) => {
   const [name, setName] = useState(defaultGuestName);
   const [phone, setPhone] = useState('');
-  const [attendance, setAttendance] = useState('trai'); // 'trai', 'gai', 'both', 'decline'
+  const [attendance, setAttendance] = useState(defaultSide || 'trai'); // 'trai', 'gai', 'both', 'decline'
   const [guestsCount, setGuestsCount] = useState('1'); // '1', '2', '3-4'
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);

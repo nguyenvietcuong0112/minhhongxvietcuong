@@ -49,7 +49,7 @@ const QUICK_WISHES = [
 /**
  * WishesGuestbookSection: Real-time public guestbook connected to Google Sheets
  */
-const WishesGuestbookSection = ({ scriptUrl }) => {
+const WishesGuestbookSection = ({ scriptUrl, defaultSide = 'chung', defaultGuestName = '' }) => {
   const [wishes, setWishes] = useState(SEED_WISHES);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -57,9 +57,9 @@ const WishesGuestbookSection = ({ scriptUrl }) => {
   const [likedMap, setLikedMap] = useState({});
 
   // Form state
-  const [name, setName] = useState('');
+  const [name, setName] = useState(defaultGuestName);
   const [message, setMessage] = useState('');
-  const [side, setSide] = useState('chung'); // 'trai', 'gai', 'chung'
+  const [side, setSide] = useState(defaultSide || 'chung'); // 'trai', 'gai', 'chung'
 
   // Fetch wishes from Google Apps Script
   const fetchWishes = useCallback(async () => {

@@ -28,9 +28,10 @@ const FloatingActions = ({
   songShortTitle = 'Cưới Thôi',
   hasPlaylist = false,
   onNextTrack,
+  defaultGiftTab = 'groom',
 }) => {
   const [isGiftModalOpen, setIsGiftModalOpen] = useState(false);
-  const [activeGiftTab, setActiveGiftTab] = useState('groom'); // 'groom' or 'bride'
+  const [activeGiftTab, setActiveGiftTab] = useState(defaultGiftTab || 'groom'); // 'groom' or 'bride'
   const [copiedKey, setCopiedKey] = useState(null);
 
   const handleCopy = (text, key) => {

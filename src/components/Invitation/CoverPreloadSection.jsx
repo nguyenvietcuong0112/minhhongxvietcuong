@@ -8,7 +8,14 @@ import React, { useState, useMemo } from 'react';
  * - Delicate sepia-tinted botanical foliage corners
  * - Champagne gold stardust & graceful curtain parting + petal burst animation
  */
-const CoverPreloadSection = ({ data, onStartOpening, onOpen, isOpened, guestName = '' }) => {
+const CoverPreloadSection = ({
+  data,
+  onStartOpening,
+  onOpen,
+  isOpened,
+  guestName = '',
+  sideMode = 'all',
+}) => {
   const [opening, setOpening] = useState(false);
 
   // Delicate gold petals for curtain-opening burst
@@ -101,7 +108,13 @@ const CoverPreloadSection = ({ data, onStartOpening, onOpen, isOpened, guestName
           <div className="minimal-inset-frame" aria-hidden="true" />
 
           <div className="minimal-cover-body">
-            <span className="minimal-cover-kicker">THE WEDDING INVITATION</span>
+            <span className="minimal-cover-kicker">
+              {sideMode === 'trai'
+                ? 'THE WEDDING INVITATION • NHÀ TRAI'
+                : sideMode === 'gai'
+                ? 'THE WEDDING INVITATION • NHÀ GÁI'
+                : 'THE WEDDING INVITATION'}
+            </span>
 
             <div className="minimal-cover-names">
               <h1 className="minimal-person-name">{groom.fullName || 'Nguyễn Việt Cường'}</h1>
@@ -115,7 +128,13 @@ const CoverPreloadSection = ({ data, onStartOpening, onOpen, isOpened, guestName
                 <span className="date-days">26 — 27</span>
                 <span className="date-month-year"> . 12 . 2026</span>
               </div>
-              <p className="minimal-cover-place">Tư Gia Nhà Gái &amp; Nhà Trai • Hà Nội</p>
+              <p className="minimal-cover-place">
+                {sideMode === 'trai'
+                  ? 'Tư Gia Nhà Trai • Phúc Thịnh, Hà Nội'
+                  : sideMode === 'gai'
+                  ? 'Tư Gia Nhà Gái • Thiên Lộc, Hà Nội'
+                  : 'Tư Gia Nhà Gái & Nhà Trai • Hà Nội'}
+              </p>
             </div>
 
             <div className="minimal-cover-guest">

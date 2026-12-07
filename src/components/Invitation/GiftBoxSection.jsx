@@ -12,7 +12,7 @@ import {
  * GiftBoxSection: Respectful wedding gift box & VietQR transfer
  * (Hộp Mừng Cưới & Gửi Mừng Hạnh Phúc)
  */
-const GiftBoxSection = ({ groom, bride, dressCode }) => {
+const GiftBoxSection = ({ groom, bride, dressCode, sideMode = 'all' }) => {
   const [copiedKey, setCopiedKey] = useState(null);
 
   const handleCopy = (text, key) => {
@@ -26,6 +26,27 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
       setTimeout(() => setCopiedKey(null), 2500);
     });
   };
+
+  const giftProfiles = [
+    {
+      key: 'groom',
+      cardClass: 'groom-card',
+      badge: 'CHÚ RỂ',
+      alt: 'Mã QR Chú rể',
+      icon: <GroomBowtieIcon size={14} />,
+      person: groom,
+    },
+    {
+      key: 'bride',
+      cardClass: 'bride-card',
+      badge: 'CÔ DÂU',
+      alt: 'Mã QR Cô dâu',
+      icon: <BrideBlossomIcon size={14} />,
+      person: bride,
+    },
+  ];
+
+  const orderedProfiles = sideMode === 'gai' ? [giftProfiles[1], giftProfiles[0]] : giftProfiles;
 
   return (
     <section className="invitation-section gift-box-section" id="gift">
@@ -44,93 +65,55 @@ const GiftBoxSection = ({ groom, bride, dressCode }) => {
       </div>
 
       <div className="gift-cards-row">
-        {/* Groom Card */}
-        <div className="gift-account-card groom-card" data-aos="fade-up" data-aos-delay="100">
-          <div className="gift-card-badge">
-            <GroomBowtieIcon size={14} />
-            <span>CHÚ RỂ</span>
-          </div>
-          <h3 className="gift-person-name">{groom.fullName}</h3>
-
-          <div className="gift-qr-wrapper">
-            <img
-              src={groom.qrUrl}
-              alt="Mã QR Chú rể"
-              className="gift-qr-img"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="gift-bank-details">
-            <p className="bank-name">Ngân hàng: <strong>{groom.bank}</strong></p>
-            <p className="account-number">
-              STK: <strong className="stk-highlight">{groom.accountNumber}</strong>
-            </p>
-            <p className="account-holder">Chủ TK: {groom.accountName}</p>
-          </div>
-
-          <button
-            type="button"
-            className={`copy-stk-btn ${copiedKey === 'groom' ? 'copied' : ''}`}
-            onClick={() => handleCopy(groom.accountNumber, 'groom')}
+        {orderedProfiles.map((entry, idx) => (
+          <div
+            key={entry.key}
+            className={`gift-account-card ${entry.cardClass}`}
+            data-aos="fade-up"
+            data-aos-delay={(idx + 1) * 100}
           >
-            {copiedKey === 'groom' ? (
-              <>
-                <CheckIcon size={14} />
-                <span>Đã sao chép STK!</span>
-              </>
-            ) : (
-              <>
-                <CopyIcon size={14} />
-                <span>Sao Chép Số Tài Khoản</span>
-              </>
-            )}
-          </button>
-        </div>
+            <div className="gift-card-badge">
+              {entry.icon}
+              <span>{entry.badge}</span>
+            </div>
+            <h3 className="gift-person-name">{entry.person.fullName}</h3>
 
-        {/* Bride Card */}
-        <div className="gift-account-card bride-card" data-aos="fade-up" data-aos-delay="200">
-          <div className="gift-card-badge">
-            <BrideBlossomIcon size={14} />
-            <span>CÔ DÂU</span>
+            <div className="gift-qr-wrapper">
+              <img
+                src={entry.person.qrUrl}
+                alt={entry.alt}
+                className="gift-qr-img"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="gift-bank-details">
+              <p className="bank-name">Ngân hàng: <strong>{entry.person.bank}</strong></p>
+              <p className="account-number">
+                STK: <strong className="stk-highlight">{entry.person.accountNumber}</strong>
+              </p>
+              <p className="account-holder">Chủ TK: {entry.person.accountName}</p>
+            </div>
+
+            <button
+              type="button"
+              className={`copy-stk-btn ${copiedKey === entry.key ? 'copied' : ''}`}
+              onClick={() => handleCopy(entry.person.accountNumber, entry.key)}
+            >
+              {copiedKey === entry.key ? (
+                <>
+                  <CheckIcon size={14} />
+                  <span>Đã sao chép STK!</span>
+                </>
+              ) : (
+                <>
+                  <CopyIcon size={14} />
+                  <span>Sao Chép Số Tài Khoản</span>
+                </>
+              )}
+            </button>
           </div>
-          <h3 className="gift-person-name">{bride.fullName}</h3>
-
-          <div className="gift-qr-wrapper">
-            <img
-              src={bride.qrUrl}
-              alt="Mã QR Cô dâu"
-              className="gift-qr-img"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="gift-bank-details">
-            <p className="bank-name">Ngân hàng: <strong>{bride.bank}</strong></p>
-            <p className="account-number">
-              STK: <strong className="stk-highlight">{bride.accountNumber}</strong>
-            </p>
-            <p className="account-holder">Chủ TK: {bride.accountName}</p>
-          </div>
-
-          <button
-            type="button"
-            className={`copy-stk-btn ${copiedKey === 'bride' ? 'copied' : ''}`}
-            onClick={() => handleCopy(bride.accountNumber, 'bride')}
-          >
-            {copiedKey === 'bride' ? (
-              <>
-                <CheckIcon size={14} />
-                <span>Đã sao chép STK!</span>
-              </>
-            ) : (
-              <>
-                <CopyIcon size={14} />
-                <span>Sao Chép Số Tài Khoản</span>
-              </>
-            )}
-          </button>
-        </div>
+        ))}
       </div>
 
       {/* Dress Code Section */}

@@ -6,7 +6,7 @@ import { BrideBlossomIcon, GroomBowtieIcon } from './LuxuryIcons';
  * - Ngày 26/12/2026: Lễ Ăn Hỏi & Dự Tiệc tại Nhà Gái (18/11 Âm Lịch)
  * - Ngày 27/12/2026: Đại Lễ Thành Hôn & Tiệc Cưới tại Nhà Trai (19/11 Âm Lịch)
  */
-const SaveTheDateCalendar = ({ onSelectDate }) => {
+const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all' }) => {
   // Calendar structure for December 2026
   // Dec 1, 2026 is Tuesday. Monday (T2) is day index 0, Tuesday (T3) is day index 1...
   // Days of week: T2 (Mon), T3 (Tue), T4 (Wed), T5 (Thu), T6 (Fri), T7 (Sat), CN (Sun)
@@ -17,6 +17,50 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
   const leadingBlanks = [null]; // Dec 1 is Tuesday, so 1 blank for Monday
 
   const calendarGrid = [...leadingBlanks, ...daysInMonth];
+  const isGroom = sideMode === 'trai';
+  const isBride = sideMode === 'gai';
+
+  const satDesc = isGroom
+    ? '16:30 Tiệc Thứ 7 tại Tư gia Nhà Trai (Phúc Thịnh, Hà Nội)'
+    : isBride
+    ? '09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Tư gia Nhà Gái'
+    : '09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái & Nhà Trai';
+
+  const sunDesc = isGroom
+    ? '12:00 Đón Dâu • 13:15 Đại Lễ Thành Hôn tại Tư gia Nhà Trai'
+    : isBride
+    ? '12:00 Lễ Vu Quy & Đưa Dâu tại Tư gia Nhà Gái'
+    : 'Lễ Vu Quy Nhà Gái (12:00) • Đại Lễ Thành Hôn Nhà Trai';
+
+  const renderLegends = () => (
+    <>
+      <div
+        className={`legend-item ${isGroom ? 'trai' : 'gai'}`}
+        onClick={() => onSelectDate && onSelectDate(isGroom ? 'trai' : 'gai')}
+      >
+        <span className="legend-icon">
+          {isGroom ? <GroomBowtieIcon size={18} /> : <BrideBlossomIcon size={18} />}
+        </span>
+        <div className="legend-info">
+          <strong>Thứ Bảy, 26.12.2026 (18.11 ÂL)</strong>
+          <p>{satDesc}</p>
+        </div>
+      </div>
+
+      <div
+        className={`legend-item ${isBride ? 'gai' : 'trai'}`}
+        onClick={() => onSelectDate && onSelectDate(isBride ? 'gai' : 'trai')}
+      >
+        <span className="legend-icon">
+          {isBride ? <BrideBlossomIcon size={18} /> : <GroomBowtieIcon size={18} />}
+        </span>
+        <div className="legend-info">
+          <strong>Chủ Nhật, 27.12.2026 (19.11 ÂL)</strong>
+          <p>{sunDesc}</p>
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <section className="invitation-section save-the-date-section" id="calendar">
@@ -32,21 +76,7 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
           </div>
 
           <div className="calendar-legend-box calendar-legend-desktop">
-            <div className="legend-item gai" onClick={() => onSelectDate && onSelectDate('gai')}>
-              <span className="legend-icon"><BrideBlossomIcon size={18} /></span>
-              <div className="legend-info">
-                <strong>Thứ Bảy, 26.12.2026 (18.11 ÂL)</strong>
-                <p>09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái &amp; Nhà Trai</p>
-              </div>
-            </div>
-
-            <div className="legend-item trai" onClick={() => onSelectDate && onSelectDate('trai')}>
-              <span className="legend-icon"><GroomBowtieIcon size={18} /></span>
-              <div className="legend-info">
-                <strong>Chủ Nhật, 27.12.2026 (19.11 ÂL)</strong>
-                <p>Lễ Vu Quy Nhà Gái (12:00) • Đại Lễ Thành Hôn Nhà Trai</p>
-              </div>
-            </div>
+            {renderLegends()}
           </div>
         </div>
 
@@ -80,14 +110,14 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
                     key={`day-${day}`}
                     className={`day-cell ${isDay26 ? 'marked day-26' : ''} ${isDay27 ? 'marked day-27' : ''}`}
                     onClick={() => {
-                      if (isDay26 && onSelectDate) onSelectDate('gai');
-                      if (isDay27 && onSelectDate) onSelectDate('trai');
+                      if (isDay26 && onSelectDate) onSelectDate(isGroom ? 'trai' : 'gai');
+                      if (isDay27 && onSelectDate) onSelectDate(isBride ? 'gai' : 'trai');
                     }}
                     title={
                       isDay26
-                        ? 'Thứ Bảy 26/12/2026: 09:00 Lễ Ăn Hỏi & 16:30 Tiệc Cưới 2 Nhà (18/11 ÂL)'
+                        ? `Thứ Bảy 26/12/2026: ${satDesc}`
                         : isDay27
-                        ? 'Chủ Nhật 27/12/2026: 12:00 Đón Dâu & Đại Lễ Thành Hôn (19/11 ÂL)'
+                        ? `Chủ Nhật 27/12/2026: ${sunDesc}`
                         : `Ngày ${day} tháng 12`
                     }
                   >
@@ -112,21 +142,7 @@ const SaveTheDateCalendar = ({ onSelectDate }) => {
 
             {/* Mobile-only Legend inside card */}
             <div className="calendar-legend-box calendar-legend-mobile">
-              <div className="legend-item gai" onClick={() => onSelectDate && onSelectDate('gai')}>
-                <span className="legend-icon"><BrideBlossomIcon size={18} /></span>
-                <div className="legend-info">
-                  <strong>Thứ Bảy, 26.12.2026 (18.11 ÂL)</strong>
-                  <p>09:00 Lễ Ăn Hỏi • 16:30 Tiệc Thứ 7 tại Nhà Gái &amp; Nhà Trai</p>
-                </div>
-              </div>
-
-              <div className="legend-item trai" onClick={() => onSelectDate && onSelectDate('trai')}>
-                <span className="legend-icon"><GroomBowtieIcon size={18} /></span>
-                <div className="legend-info">
-                  <strong>Chủ Nhật, 27.12.2026 (19.11 ÂL)</strong>
-                  <p>Lễ Vu Quy Nhà Gái (12:00) • Đại Lễ Thành Hôn Nhà Trai</p>
-                </div>
-              </div>
+              {renderLegends()}
             </div>
           </div>
         </div>

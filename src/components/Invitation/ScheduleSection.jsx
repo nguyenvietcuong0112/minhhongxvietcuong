@@ -16,8 +16,9 @@ import {
  * - Ngày 26/12/2026: LỄ ĂN HỎI & TIỆC MỪNG TẠI NHÀ GÁI (18.11 Âm Lịch)
  * - Ngày 27/12/2026: ĐẠI LỄ THÀNH HÔN & TIỆC CƯỚI TẠI NHÀ TRAI (19.11 Âm Lịch)
  */
-const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
-  const currentKey = activeTab || 'trai'; // 'trai' or 'gai'
+const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all' }) => {
+  const isSingleSide = sideMode === 'trai' || sideMode === 'gai';
+  const currentKey = isSingleSide ? sideMode : (activeTab || 'trai');
   const activeDay = currentKey === 'gai' ? schedule.day1 : schedule.day2;
 
   // Generate Google Calendar Link
@@ -51,38 +52,44 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange }) => {
           <span className="line" />
         </div>
         <p className="section-desc">
-          Tiệc Thứ 7 tại 2 gia đình (26.12) • Đại Lễ Thành Hôn Nhà Trai &amp; Lễ Vu Quy Nhà Gái vào Chủ Nhật (27.12):
+          {sideMode === 'trai'
+            ? 'Trân trọng kính mời quý khách tới dự Tiệc Thứ 7 (26.12) & Đại Lễ Thành Hôn Chủ Nhật (27.12) tại Tư Gia Nhà Trai:'
+            : sideMode === 'gai'
+            ? 'Trân trọng kính mời quý khách tới dự Lễ Ăn Hỏi, Tiệc Thứ 7 (26.12) & Lễ Vu Quy Chủ Nhật (27.12) tại Tư Gia Nhà Gái:'
+            : 'Tiệc Thứ 7 tại 2 gia đình (26.12) • Đại Lễ Thành Hôn Nhà Trai & Lễ Vu Quy Nhà Gái vào Chủ Nhật (27.12):'}
         </p>
       </div>
 
-      {/* 2-Day Tab Switcher */}
-      <div className="schedule-tabs-container" data-aos="fade-up" data-aos-delay="100">
-        <button
-          type="button"
-          className={`schedule-tab-btn ${currentKey === 'trai' ? 'active' : ''}`}
-          onClick={() => onTabChange('trai')}
-        >
-          <span className="tab-icon"><GroomBowtieIcon size={19} /></span>
-          <div className="tab-text-wrap">
-            <span className="tab-label">NHÀ TRAI</span>
-            <span className="tab-date">Tiệc Thứ 7 (26.12) • Đại Lễ CN (27.12)</span>
-          </div>
-          {currentKey === 'trai' && <span className="tab-active-dot" />}
-        </button>
+      {/* 2-Day Tab Switcher (only shown on unified root invitation) */}
+      {!isSingleSide && (
+        <div className="schedule-tabs-container" data-aos="fade-up" data-aos-delay="100">
+          <button
+            type="button"
+            className={`schedule-tab-btn ${currentKey === 'trai' ? 'active' : ''}`}
+            onClick={() => onTabChange('trai')}
+          >
+            <span className="tab-icon"><GroomBowtieIcon size={19} /></span>
+            <div className="tab-text-wrap">
+              <span className="tab-label">NHÀ TRAI</span>
+              <span className="tab-date">Tiệc Thứ 7 (26.12) • Đại Lễ CN (27.12)</span>
+            </div>
+            {currentKey === 'trai' && <span className="tab-active-dot" />}
+          </button>
 
-        <button
-          type="button"
-          className={`schedule-tab-btn ${currentKey === 'gai' ? 'active' : ''}`}
-          onClick={() => onTabChange('gai')}
-        >
-          <span className="tab-icon"><BrideBlossomIcon size={19} /></span>
-          <div className="tab-text-wrap">
-            <span className="tab-label">NHÀ GÁI</span>
-            <span className="tab-date">Tiệc Thứ 7 (26.12) • Lễ Vu Quy CN (27.12)</span>
-          </div>
-          {currentKey === 'gai' && <span className="tab-active-dot" />}
-        </button>
-      </div>
+          <button
+            type="button"
+            className={`schedule-tab-btn ${currentKey === 'gai' ? 'active' : ''}`}
+            onClick={() => onTabChange('gai')}
+          >
+            <span className="tab-icon"><BrideBlossomIcon size={19} /></span>
+            <div className="tab-text-wrap">
+              <span className="tab-label">NHÀ GÁI</span>
+              <span className="tab-date">Tiệc Thứ 7 (26.12) • Lễ Vu Quy CN (27.12)</span>
+            </div>
+            {currentKey === 'gai' && <span className="tab-active-dot" />}
+          </button>
+        </div>
+      )}
 
       {/* Main Schedule Showcase Card */}
       <div className="schedule-card-main" data-aos="fade-up" data-aos-delay="150">
