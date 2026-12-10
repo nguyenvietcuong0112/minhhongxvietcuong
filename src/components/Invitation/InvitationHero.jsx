@@ -61,7 +61,7 @@ const InvitationHero = ({ data, onScrollTo, guestName = '' }) => {
       {/* Couple Showcase Centerpiece */}
       <div className="hero-couple-showcase">
         <div className="hero-person groom-side">
-          <span className="person-role">{groom.role || 'Trưởng Nam'}</span>
+          <span className="person-role">{groom.role || 'Chú Rể'}</span>
           <h1 className="person-fullname">{groom.fullName || 'Nguyễn Việt Cường'}</h1>
         </div>
 
@@ -70,7 +70,7 @@ const InvitationHero = ({ data, onScrollTo, guestName = '' }) => {
         </div>
 
         <div className="hero-person bride-side">
-          <span className="person-role">{bride.role || 'Út Nữ'}</span>
+          <span className="person-role">{bride.role || 'Cô Dâu'}</span>
           <h1 className="person-fullname">{bride.fullName || 'Lê Minh Hồng'}</h1>
         </div>
       </div>

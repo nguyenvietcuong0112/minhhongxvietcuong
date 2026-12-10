@@ -32,7 +32,7 @@ const CoupleIntroSection = ({ groom, bride, sideMode = 'all' }) => {
         </div>
         <p className="nk-house-location">{groom.address || 'Thôn Viên Nội, Phúc Thịnh, Hà Nội'}</p>
         <div className="nk-child-name-block">
-          <span className="nk-role-caption">Chú Rể • Trưởng Nam</span>
+          <span className="nk-role-caption">Chú Rể</span>
           <strong className="nk-person-script">{groom.fullName || 'Nguyễn Việt Cường'}</strong>
         </div>
         {groom.phone && (
@@ -56,7 +56,7 @@ const CoupleIntroSection = ({ groom, bride, sideMode = 'all' }) => {
         </div>
         <p className="nk-house-location">{bride.address || 'Thôn Bầu, Thiên Lộc, Hà Nội'}</p>
         <div className="nk-child-name-block">
-          <span className="nk-role-caption">Cô Dâu • Út Nữ</span>
+          <span className="nk-role-caption">Cô Dâu</span>
           <strong className="nk-person-script">{bride.fullName || 'Lê Minh Hồng'}</strong>
         </div>
         {bride.phone && (

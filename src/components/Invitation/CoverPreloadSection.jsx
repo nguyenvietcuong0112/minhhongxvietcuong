@@ -118,9 +118,13 @@ const CoverPreloadSection = ({
             </span>
 
             <div className="minimal-cover-names">
-              <h1 className="minimal-person-name">{groom.fullName || 'Nguyễn Việt Cường'}</h1>
+              <span className="cover-text-mask">
+                <h1 className="minimal-person-name">{groom.fullName || 'Nguyễn Việt Cường'}</h1>
+              </span>
               <span className="minimal-cover-amp">&amp;</span>
-              <h1 className="minimal-person-name">{bride.fullName || 'Lê Minh Hồng'}</h1>
+              <span className="cover-text-mask">
+                <h1 className="minimal-person-name">{bride.fullName || 'Lê Minh Hồng'}</h1>
+              </span>
             </div>
 
             <div className="minimal-cover-date-band">
@@ -147,14 +151,16 @@ const CoverPreloadSection = ({
               </strong>
             </div>
 
-            <button
-              type="button"
-              className="minimal-cover-open-btn"
-              onClick={handleOpen}
-              aria-label="Mở thiệp cưới"
-            >
-              <span>{opening ? 'ĐANG MỞ THIỆP...' : 'MỞ THIỆP MỜI'}</span>
-            </button>
+            <div className="minimal-cover-cta-wrap">
+              <button
+                type="button"
+                className="minimal-cover-open-btn"
+                onClick={handleOpen}
+                aria-label="Mở thiệp cưới"
+              >
+                <span>{opening ? 'ĐANG MỞ THIỆP...' : 'MỞ THIỆP MỜI'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
