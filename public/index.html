@@ -2,17 +2,90 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link id="app-favicon" rel="icon" href="%PUBLIC_URL%/photos/HUY01351.jpg?v=couple1" type="image/jpeg" />
+    <link id="app-shortcut-icon" rel="shortcut icon" href="%PUBLIC_URL%/photos/HUY01351.jpg?v=couple1" type="image/jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#35231F" />
     <meta
       name="description"
       content="Thiệp Cưới Online • Nguyễn Việt Cường & Lê Minh Hồng (26.12 & 27.12.2026)"
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Việt Cường & Minh Hồng — Thiệp Cưới Online" />
+    <meta
+      property="og:description"
+      content="Trân trọng kính mời quý khách đến chung vui trong ngày trọng đại của Nguyễn Việt Cường & Lê Minh Hồng (26.12 & 27.12.2026)."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/photos/HUY01351.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%PUBLIC_URL%/photos/HUY01351.jpg" />
+    <link id="app-apple-icon" rel="apple-touch-icon" href="%PUBLIC_URL%/photos/HUY01351.jpg?v=couple1" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>Việt Cường & Minh Hồng — Wedding Invitation</title>
+    <script>
+      (function () {
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var size = 128;
+            var r = 26;
+            var canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            var nw = img.naturalWidth || img.width;
+            var nh = img.naturalHeight || img.height;
+            var crop = Math.min(nw, nh) * 0.72;
+            var sx = Math.max(0, Math.min(nw - crop, nw * 0.56 - crop / 2));
+            var sy = Math.max(0, Math.min(nh - crop, nh * 0.44 - crop / 2));
+
+            function roundedPath(x, y, w, h, rad) {
+              ctx.beginPath();
+              ctx.moveTo(x + rad, y);
+              ctx.lineTo(x + w - rad, y);
+              ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+              ctx.lineTo(x + w, y + h - rad);
+              ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+              ctx.lineTo(x + rad, y + h);
+              ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+              ctx.lineTo(x, y + rad);
+              ctx.quadraticCurveTo(x, y, x + rad, y);
+              ctx.closePath();
+            }
+
+            ctx.save();
+            roundedPath(2, 2, size - 4, size - 4, r);
+            ctx.clip();
+            ctx.drawImage(img, sx, sy, crop, crop, 2, 2, size - 4, size - 4);
+            ctx.restore();
+
+            roundedPath(2, 2, size - 4, size - 4, r);
+            ctx.strokeStyle = '#C5A36A';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            var dataUrl = canvas.toDataURL('image/png');
+            var favicon = document.getElementById('app-favicon');
+            var shortcut = document.getElementById('app-shortcut-icon');
+            var apple = document.getElementById('app-apple-icon');
+            if (favicon) {
+              favicon.setAttribute('type', 'image/png');
+              favicon.setAttribute('href', dataUrl);
+            }
+            if (shortcut) {
+              shortcut.setAttribute('type', 'image/png');
+              shortcut.setAttribute('href', dataUrl);
+            }
+            if (apple) {
+              apple.setAttribute('href', dataUrl);
+            }
+          } catch (e) {}
+        };
+        img.src = '%PUBLIC_URL%/photos/HUY01351.jpg?v=couple1';
+      })();
+    </script>
     <!-- Google Fonts: Romantic Artistic Calligraphy (Corinthia, Alex Brush, Dancing Script) & Luxury Serif/Sans (Fraunces, Lora, Be Vietnam Pro) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -86,16 +86,41 @@ const CoupleIntroSection = ({ groom, bride, sideMode = 'all' }) => {
       {/* Minimalist Bow + Editorial Family Announcement Header */}
       <div className="nk-signature-header">
         <div className="nk-bow-wrap" data-aos="zoom-in" aria-hidden="true">
-          <svg width="42" height="24" viewBox="0 0 42 24" fill="none">
+          <svg width="46" height="24" viewBox="0 0 46 24" fill="none">
             <path
-              d="M21 12C15 5 4.5 2.5 3.5 9C2.6 14 12.2 15.5 21 12ZM21 12C27 5 37.5 2.5 38.5 9C39.4 14 29.8 15.5 21 12Z"
-              stroke="#B07A7A"
-              strokeWidth="1.4"
+              d="M21 11.2C16.2 5.4 6.2 3.4 4.8 9.2C3.8 13.4 11.8 15.2 21 12.6"
+              fill="#C5A36A"
+              fillOpacity="0.14"
+              stroke="#A37E49"
+              strokeWidth="1.35"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <path d="M21 12L15.5 22M21 12L26.5 22" stroke="#B07A7A" strokeWidth="1.3" strokeLinecap="round" />
-            <circle cx="21" cy="12" r="2.2" fill="#FAF6F0" stroke="#B07A7A" strokeWidth="1.3" />
+            <path
+              d="M25 11.2C29.8 5.4 39.8 3.4 41.2 9.2C42.2 13.4 34.2 15.2 25 12.6"
+              fill="#C5A36A"
+              fillOpacity="0.14"
+              stroke="#A37E49"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M21.4 13.4C19.6 16.4 17.2 19.2 14.8 21.4M24.6 13.4C26.4 16.4 28.8 19.2 31.2 21.4"
+              stroke="#A37E49"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+            />
+            <rect
+              x="20.6"
+              y="9.7"
+              width="4.8"
+              height="4.6"
+              rx="1.8"
+              fill="#FAF6F0"
+              stroke="#A37E49"
+              strokeWidth="1.35"
+            />
           </svg>
         </div>
 

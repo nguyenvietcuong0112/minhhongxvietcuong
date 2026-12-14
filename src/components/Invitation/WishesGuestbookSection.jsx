@@ -288,11 +288,11 @@ const WishesGuestbookSection = ({ scriptUrl, defaultSide = 'chung', defaultGuest
                     <div className="author-wrap">
                       <span className="author-avatar-icon">
                         {item.side === 'trai' ? (
-                          <GroomBowtieIcon size={15} />
+                          <GroomBowtieIcon size={17} />
                         ) : item.side === 'gai' ? (
-                          <BrideBlossomIcon size={15} />
+                          <BrideBlossomIcon size={17} />
                         ) : (
-                          <HeartIcon size={15} />
+                          <DoubleHeartsIcon size={17} />
                         )}
                       </span>
                       <div className="author-meta">

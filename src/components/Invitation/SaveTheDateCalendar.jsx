@@ -42,7 +42,7 @@ const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all', brideSession = '1
         onClick={() => onSelectDate && onSelectDate(isGroom ? 'trai' : 'gai')}
       >
         <span className="legend-icon">
-          {isGroom ? <GroomBowtieIcon size={18} /> : <BrideBlossomIcon size={18} />}
+          {isGroom ? <GroomBowtieIcon size={20} /> : <BrideBlossomIcon size={20} />}
         </span>
         <div className="legend-info">
           <strong>Thứ Bảy, 26.12.2026 (18.11 ÂL)</strong>
@@ -55,7 +55,7 @@ const SaveTheDateCalendar = ({ onSelectDate, sideMode = 'all', brideSession = '1
         onClick={() => onSelectDate && onSelectDate(isBride ? 'gai' : 'trai')}
       >
         <span className="legend-icon">
-          {isBride ? <BrideBlossomIcon size={18} /> : <GroomBowtieIcon size={18} />}
+          {isBride ? <BrideBlossomIcon size={20} /> : <GroomBowtieIcon size={20} />}
         </span>
         <div className="legend-info">
           <strong>Chủ Nhật, 27.12.2026 (19.11 ÂL)</strong>

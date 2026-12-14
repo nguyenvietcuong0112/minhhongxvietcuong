@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import {
   EnvelopeIcon,
+  BlessingEnvelopeIcon,
   QuillIcon,
   RingsCrestIcon,
   GroomBowtieIcon,
   BrideBlossomIcon,
-  DoubleHeartsIcon,
-  HeartIcon,
 } from './LuxuryIcons';
 
 /**
@@ -169,7 +168,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai', b
                     className={`choice-btn ${attendance === 'trai' ? 'active' : ''}`}
                     onClick={() => setAttendance('trai')}
                   >
-                    <span className="choice-icon"><GroomBowtieIcon size={20} /></span>
+                    <span className="choice-icon"><GroomBowtieIcon size={22} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Nhà Trai</span>
                       <span className="choice-sub">Tiệc Thứ 7 (26.12 - 16:30) • Đại Lễ CN (27.12)</span>
@@ -181,7 +180,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai', b
                     className={`choice-btn ${attendance === 'gai' ? 'active' : ''}`}
                     onClick={() => setAttendance('gai')}
                   >
-                    <span className="choice-icon"><BrideBlossomIcon size={20} /></span>
+                    <span className="choice-icon"><BrideBlossomIcon size={22} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Nhà Gái</span>
                       <span className="choice-sub">
@@ -197,7 +196,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai', b
                     className={`choice-btn ${attendance === 'both' ? 'active' : ''}`}
                     onClick={() => setAttendance('both')}
                   >
-                    <span className="choice-icon"><DoubleHeartsIcon size={20} /></span>
+                    <span className="choice-icon"><RingsCrestIcon size={22} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Cả Hai Ngày</span>
                       <span className="choice-sub">
@@ -213,7 +212,7 @@ const RsvpSection = ({ scriptUrl, defaultGuestName = '', defaultSide = 'trai', b
                     className={`choice-btn decline ${attendance === 'decline' ? 'active' : ''}`}
                     onClick={() => setAttendance('decline')}
                   >
-                    <span className="choice-icon"><HeartIcon size={20} /></span>
+                    <span className="choice-icon"><BlessingEnvelopeIcon size={22} /></span>
                     <div className="choice-text">
                       <span className="choice-title">Không thể tham dự</span>
                       <span className="choice-sub">Gửi lời chúc phúc từ xa</span>

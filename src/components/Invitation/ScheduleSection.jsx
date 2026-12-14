@@ -75,7 +75,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all', b
             className={`schedule-tab-btn ${currentKey === 'trai' ? 'active' : ''}`}
             onClick={() => onTabChange('trai')}
           >
-            <span className="tab-icon"><GroomBowtieIcon size={19} /></span>
+            <span className="tab-icon"><GroomBowtieIcon size={21} /></span>
             <div className="tab-text-wrap">
               <span className="tab-label">NHÀ TRAI</span>
               <span className="tab-date">Tiệc Thứ 7 (26.12) • Đại Lễ CN (27.12)</span>
@@ -88,7 +88,7 @@ const ScheduleSection = ({ schedule, activeTab, onTabChange, sideMode = 'all', b
             className={`schedule-tab-btn ${currentKey === 'gai' ? 'active' : ''}`}
             onClick={() => onTabChange('gai')}
           >
-            <span className="tab-icon"><BrideBlossomIcon size={19} /></span>
+            <span className="tab-icon"><BrideBlossomIcon size={21} /></span>
             <div className="tab-text-wrap">
               <span className="tab-label">NHÀ GÁI</span>
               <span className="tab-date">Tiệc Thứ 7 (26.12) • Lễ Vu Quy CN (27.12)</span>
